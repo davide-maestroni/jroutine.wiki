@@ -1,3 +1,5 @@
+The library makes use of the Gradle wrapper to provide a platform independet building environment.  
+
 To generate the library JAR just run on a command line:
 ```sh
 gradlew jar
