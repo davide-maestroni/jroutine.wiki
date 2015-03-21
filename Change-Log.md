@@ -1,5 +1,12 @@
 ##JRoutine
 
+####1.3.0
+
+* Full compliance to Java 5 compiler
+* Added support for lambda-like invocations
+* Added the possibility to start an invocation directly from a routine builder
+* Implemented Channels utility class to provide a way to selectively merge outputs from different channels
+
 ####1.2.2
 
 * Better handling of output consumer synchronization
