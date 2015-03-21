@@ -29,6 +29,10 @@
 
 ##JRoutine-Processor
 
+####1.3.0
+
+* Updated dependency version
+
 ####1.2.2
 
 * Updated dependency version
@@ -50,6 +54,11 @@
 * Initial release
 
 ##JRoutine-Android
+
+####1.3.2
+
+* Full compliance to Java 5 compiler
+* Updated dependency version
 
 ####1.3.1
 
