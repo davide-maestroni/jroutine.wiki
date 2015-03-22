@@ -1,3 +1,8 @@
 ###About immutability, weak references and synchronization
 
-TBD
+The JRoutine library has been designed to let the user forget about threads, concurrency issues and synchronization, and focus on the implementation of the logic building his software solution.
+However, even if all the best practices has been put in place so to avoid starvation, deadlocks and race conditions, it is still possible for such issues to occur in case the library is not used in the correct way.
+
+Special caution must be taken so that data passed to input and output channels are immutable objects or are treated as they were. In case the same object is changed after it's been passed to a channel, a concurrent modification may occur in a different thread, thus leading to unexpected results. It is a good practice to choose the input and output types so that they are immutable by definition (like String, primitive types, unmodifiable collections or even immutable custom objects), or at least to ensure that, during the routine invocation lifecycle, they are just read and never modified. For example, if you need to modify an input which is an instance of a mutable object, it is best practice to make a local copy and modify that instead, before returning it as a result. This behavior will prevent inconsistencies when changing the way the routines are invoked or combined.
+
+The very same considerations apply to the arguments passed as contructor parameters to the invocation object. Immutability is the key to prevent any race condition.
