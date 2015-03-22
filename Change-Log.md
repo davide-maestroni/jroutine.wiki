@@ -1,5 +1,10 @@
 ##JRoutine
 
+####1.3.1
+
+* Fixed possible race condition while calling output consumers
+* PassingInvocation is now a singleton
+
 ####1.3.0
 
 * Full compliance to Java 5 compiler
@@ -29,6 +34,10 @@
 
 ##JRoutine-Processor
 
+####1.3.1
+
+* Updated dependency version
+
 ####1.3.0
 
 * Updated dependency version
@@ -54,6 +63,11 @@
 * Initial release
 
 ##JRoutine-Android
+
+####1.3.3
+
+* Implemented AndroidInvocation decorator in order to provide the support for base invocations in Android specific builders
+* Updated dependency version
 
 ####1.3.2
 
