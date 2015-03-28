@@ -1,5 +1,10 @@
 ##JRoutine
 
+####2.0.0
+
+* Moved wrapper classes to Processor module
+* Fixed handling of proxied methods
+
 ####1.3.1
 
 * Fixed possible race condition while calling output consumers
@@ -34,6 +39,11 @@
 
 ##JRoutine-Processor
 
+####2.0.0
+
+* Moved wrapper classes to Processor module
+* Fixed generation of wrapping methods
+
 ####1.3.1
 
 * Updated dependency version
@@ -63,6 +73,10 @@
 * Initial release
 
 ##JRoutine-Android
+
+####2.0.0
+
+* Updated dependency version
 
 ####1.3.3
 
