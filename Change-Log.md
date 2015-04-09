@@ -1,5 +1,10 @@
 ##JRoutine
 
+####2.2.0
+
+* Package structure re-factory
+* Class renaming
+
 ####2.1.0
 
 * Sync runner instance is now set as parameter
@@ -43,6 +48,10 @@
 
 ##JRoutine-Processor
 
+####2.2.0
+
+* Package structure re-factory
+
 ####2.1.0
 
 * Sync runner instance is now set as parameter
@@ -81,6 +90,13 @@
 * Initial release
 
 ##JRoutine-Android
+
+####2.2.0
+
+* Added support for asynchronous calling of object methods
+* Added Android specific annotations
+* Package structure re-factory
+* Class renaming
 
 ####2.1.0
 
