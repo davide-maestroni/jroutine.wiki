@@ -1,5 +1,9 @@
 ##JRoutine
 
+####2.1.0
+
+* Sync runner instance is now set as parameter
+
 ####2.0.0
 
 * Moved wrapper classes to Processor module
@@ -39,6 +43,10 @@
 
 ##JRoutine-Processor
 
+####2.1.0
+
+* Sync runner instance is now set as parameter
+
 ####2.0.0
 
 * Moved wrapper classes to Processor module
@@ -73,6 +81,10 @@
 * Initial release
 
 ##JRoutine-Android
+
+####2.1.0
+
+* Sync runner instance is now set as parameter
 
 ####2.0.0
 
