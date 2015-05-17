@@ -1,0 +1,50 @@
+####3.0.0
+
+* Routine builder configuration re-factory
+* Class renaming
+
+####2.2.0
+
+* Added support for asynchronous calling of object methods
+* Added Android specific annotations
+* Package structure re-factory
+* Class renaming
+
+####2.1.0
+
+* Sync runner instance is now set as parameter
+
+####2.0.0
+
+* Updated dependency version
+
+####1.3.3
+
+* Implemented AndroidInvocation decorator in order to provide the support for base invocations in Android specific builders
+* Updated dependency version
+
+####1.3.2
+
+* Full compliance to Java 5 compiler
+* Updated dependency version
+
+####1.3.1
+
+* Updated dependency version
+
+####1.3.0
+
+* All the builders are now exposed as interfaces
+* Added specialized flavors of *purge* method so to support clean up of single invocations
+
+####1.2.1
+
+* Updated dependency version
+
+####1.2.0
+
+* Updated dependency version
+
+####1.1.0
+
+* Initial release
