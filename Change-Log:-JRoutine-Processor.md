@@ -1,0 +1,44 @@
+####3.0.0
+
+* Moved builder classes to Proxy module
+
+####2.2.0
+
+* Package structure re-factory
+
+####2.1.0
+
+* Sync runner instance is now set as parameter
+
+####2.0.0
+
+* Moved wrapper classes to Processor module
+* Fixed generation of wrapping methods
+
+####1.3.1
+
+* Updated dependency version
+
+####1.3.0
+
+* Updated dependency version
+
+####1.2.2
+
+* Updated dependency version
+
+####1.2.1
+
+* Updated dependency version
+
+####1.2.0
+
+* Updated dependency version
+
+####1.1.0
+
+* Updated dependency version
+
+####1.0.0
+
+* Initial release
