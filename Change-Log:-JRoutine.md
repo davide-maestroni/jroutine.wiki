@@ -1,0 +1,51 @@
+####3.0.0
+
+* Routine builder configuration re-factory
+* Added support for priority based runner
+* Class renaming
+
+####2.2.0
+
+* Package structure re-factory
+* Class renaming
+
+####2.1.0
+
+* Sync runner instance is now set as parameter
+
+####2.0.0
+
+* Moved wrapper classes to Processor module
+* Fixed handling of proxied methods
+
+####1.3.1
+
+* Fixed possible race condition while calling output consumers
+* PassingInvocation is now a singleton
+
+####1.3.0
+
+* Full compliance to Java 5 compiler
+* Added support for lambda-like invocations
+* Added the possibility to start an invocation directly from a routine builder
+* Implemented Channels utility class to provide a way to selectively merge outputs from different channels
+
+####1.2.2
+
+* Better handling of output consumer synchronization
+
+####1.2.1
+
+* Fixed dependencies
+
+####1.2.0
+
+* All the builders are now exposed as interfaces
+
+####1.1.0
+
+* Introduced *ConfigurableBuilder* interface
+
+####1.0.0
+
+* Initial release
