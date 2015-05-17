@@ -1,3 +1,7 @@
+####3.1.0
+
+* Class renaming
+
 ####3.0.0
 
 * Routine builder configuration re-factory
