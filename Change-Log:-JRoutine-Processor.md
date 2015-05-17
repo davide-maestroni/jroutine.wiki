@@ -1,3 +1,7 @@
+####3.1.0
+
+* Moved annotations to Proxy module
+
 ####3.0.0
 
 * Moved builder classes to Proxy module
