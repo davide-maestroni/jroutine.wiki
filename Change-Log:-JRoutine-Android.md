@@ -1,3 +1,8 @@
+####3.1.0
+
+* Added support for loader result looper configuration
+* Class renaming
+
 ####3.0.0
 
 * Routine builder configuration re-factory
