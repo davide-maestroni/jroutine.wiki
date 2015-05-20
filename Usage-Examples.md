@@ -5,5 +5,5 @@ Moreover, the project contains an additional [sample][sample] module showing how
 
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
-[overview proxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy
-[overview android]:http://davide-maestroni.github.io/jroutine/javadoc/android
+[overview proxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy/overview-summary.html#overview_description
+[overview android]:http://davide-maestroni.github.io/jroutine/javadoc/android/overview-summary.html#overview_description
