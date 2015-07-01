@@ -1,3 +1,14 @@
+####4.0.0
+
+* Improved channels handling like chaining, merging, joining, etc.
+* Automatic deadlock detection
+* Added support for @Inputs and @Priority annotations
+* Made easier to implements custom routine builders
+* Better invocation lifecycle
+* Dynamic sorting of channel inputs
+* Fixed LooperRunner implementation
+* Bug fixing
+
 ####3.1.0
 
 * Class renaming
