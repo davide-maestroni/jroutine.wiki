@@ -6,7 +6,6 @@
 * Made easier to implements custom routine builders
 * Better invocation lifecycle
 * Dynamic sorting of channel inputs
-* Fixed LooperRunner implementation
 * Bug fixing
 
 ####3.1.0
