@@ -1,3 +1,9 @@
+####4.0.0
+
+* Added support for @Inputs and @Priority annotations
+* Dynamic sorting of channel inputs
+* Bug fixing
+
 ####3.1.0
 
 * Implemented service routine annotation pre-processing
