@@ -1,9 +1,10 @@
 ####4.0.0
 
 * Improved channels handling like chaining, merging, joining, etc.
+* Added specific configuration for transport channel builders
 * Automatic deadlock detection
 * Added support for @Inputs and @Priority annotations
-* Made easier to implements custom routine builders
+* Made easier to implement custom routine builders
 * Better invocation lifecycle
 * Dynamic sorting of channel inputs
 * Bug fixing
