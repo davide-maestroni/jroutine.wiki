@@ -4,6 +4,7 @@
 * Automatic deadlock detection
 * Added support for @Inputs and @Priority annotations
 * Better invocation lifecycle
+* Increased flexibility of context-based routine creation
 * Fixed LooperRunner implementation
 * Bug fixing
 
