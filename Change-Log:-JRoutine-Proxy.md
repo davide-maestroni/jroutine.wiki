@@ -1,3 +1,7 @@
+####4.0.1
+
+* Fixed documentation
+
 ####4.0.0
 
 * Added support for @Inputs and @Priority annotations
