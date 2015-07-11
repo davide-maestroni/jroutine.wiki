@@ -1,3 +1,7 @@
+####4.0.1
+
+* Fixed Java 5 compatibility
+
 ####4.0.0
 
 * Improved channels handling like chaining, merging, joining, etc.
