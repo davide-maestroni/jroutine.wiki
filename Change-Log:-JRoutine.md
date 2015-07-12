@@ -1,3 +1,7 @@
+####4.0.2
+
+* Fixed Java generic issues
+
 ####4.0.1
 
 * Fixed Java 5 compatibility
