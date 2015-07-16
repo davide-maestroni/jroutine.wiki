@@ -1,3 +1,10 @@
+####4.1.0
+
+* TransportChannel directly implements both input and output channels
+* OutputChannel now implements an iterator
+* Only routine exceptions are passed through channels and invocations
+* Separated deadlock and timeout exception
+
 ####4.0.1
 
 * Fixed documentation
