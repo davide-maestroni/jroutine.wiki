@@ -1,3 +1,11 @@
+####4.2.0
+
+* Fixed manifest to avoid clashing of attributes
+* TransportChannel directly implements both input and output channels
+* OutputChannel now implements an iterator
+* Only routine exceptions are passed through channels and invocations
+* Separated deadlock and timeout exception
+
 ####4.1.0
 
 * Introduced ServiceContext for routine builders
