@@ -1,3 +1,7 @@
+####4.1.1
+
+* Fixed deadlock detection when waiting for available invocation instances
+
 ####4.1.0
 
 * TransportChannel directly implements both input and output channels
