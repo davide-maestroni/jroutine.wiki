@@ -1,6 +1,7 @@
-####4.1.1
+####4.2.0
 
 * Fixed deadlock detection when waiting for available invocation instances
+* Added throttling runner implementation
 
 ####4.1.0
 
