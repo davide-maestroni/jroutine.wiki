@@ -1,3 +1,7 @@
+####4.3.0
+
+* Updated dependency version
+
 ####4.2.0
 
 * Fixed manifest to avoid clashing of attributes
