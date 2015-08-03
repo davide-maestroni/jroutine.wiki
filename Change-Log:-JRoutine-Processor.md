@@ -1,3 +1,7 @@
+####4.2.0
+
+* Updated dependency version
+
 ####4.1.0
 
 * TransportChannel directly implements both input and output channels
