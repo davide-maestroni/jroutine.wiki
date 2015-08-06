@@ -1,3 +1,7 @@
+####4.4.0
+
+* Updated dependency version
+
 ####4.3.0
 
 * Updated dependency version
