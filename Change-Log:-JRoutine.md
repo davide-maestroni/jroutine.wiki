@@ -1,3 +1,7 @@
+####4.2.1
+
+* Fixed documentation
+
 ####4.2.0
 
 * Fixed deadlock detection when waiting for available invocation instances
