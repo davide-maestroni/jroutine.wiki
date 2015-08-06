@@ -1,3 +1,8 @@
+####4.4.0
+
+* Added support for result stale time in loader routines
+* Classes and packages re-factory
+
 ####4.3.0
 
 * Updated dependency version
