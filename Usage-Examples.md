@@ -105,7 +105,7 @@ Have a look at the [invocation package][invocation package] for a complete list 
 
 #####2. Invocation modes
 
-There are three possible way of invoking a routine, namely: asynchronous, synchronous and parallel.
+There are three possible ways of invoking a routine, namely: asynchronous, synchronous and parallel.
 
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
