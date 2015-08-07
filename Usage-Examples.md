@@ -99,7 +99,7 @@ final Routine<Double, Double> routine = JRoutine.on(new Sqrt()).buildRoutine();
 routine.asyncCall(81d);
 ```
 
-That is the most efficient way to build our routine since no reflection is involved and just one instance of the square root invocation will be employed.
+That is the most efficient way to build our routine, since no reflection is involved and just one instance of the square root invocation will be employed.
 
 Have a look at the [invocation package][invocation package] for a complete list of the provided implementations.
 
