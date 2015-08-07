@@ -2,7 +2,7 @@ The module overview pages ([JRoutine][overview], [JRoutine-Proxy][overview proxy
 
 Moreover, the project contains an additional [sample][sample] module showing how it is possible to implement a file downloader by just implementing 4 classes.
 
-1. **Invocations**
+#####1. Invocations
 
 The simplest way to build a routine is by implementing an invocation performing the needed processing.
 Let's say, for example, that we want to compute the square root of a number. The invocation implementation will look like this:
@@ -103,7 +103,7 @@ That is the most efficient way to build our routine since no reflection is invol
 
 Have a look at the [invocation package][invocation package] for a complete list of the provided implementations.
 
-2. **Invocation modes**
+#####2. Invocation modes
 
 There are three possible way of invoking a routine, namely: asynchronous, synchronous and parallel.
 
