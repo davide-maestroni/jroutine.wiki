@@ -1,6 +1,6 @@
 ####4.4.0
 
-* Updated dependency version
+* Added support for result stale time in loader routines
 
 ####4.3.0
 
