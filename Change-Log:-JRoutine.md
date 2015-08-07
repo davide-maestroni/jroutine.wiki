@@ -1,3 +1,7 @@
+####4.2.2
+
+* Code clean-up
+
 ####4.2.1
 
 * Fixed documentation
