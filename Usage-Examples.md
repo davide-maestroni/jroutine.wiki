@@ -103,6 +103,10 @@ That is the most efficient way to build our routine since no reflection is invol
 
 Have a look at the [invocation package][invocation package] for a complete list of the provided implementations.
 
+2. **Invocation modes**
+
+There are three possible way of invoking a routine, namely: asynchronous, synchronous and parallel.
+
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
 [overview proxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy/overview-summary.html#overview_description
