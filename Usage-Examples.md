@@ -8,6 +8,38 @@ The simplest way to build a routine is by implementing an invocation performing 
 Let's say, for example, that we want to compute the square root of a number. The invocation implementation will look like this:
 
 ```java
+private static class Sqrt extends Invocation<Double, Double> {
+
+    public void onAbort(@Nullable final RoutineException reason) {
+
+    }
+
+    public void onDestroy() {
+
+    }
+
+    public void onInitialize() {
+
+    }
+
+    public void onInput(final Double aDouble, @Nonnull final ResultChannel<Double> result) {
+
+        result.pass(Math.sqrt(aDouble));
+    }
+
+    public void onResult(@Nonnull final ResultChannel<Double> result) {
+
+    }
+
+    public void onTerminate() {
+
+    }
+}
+```
+
+Note that most of the methods have an empty implementation since, in such a simple case, we don't need to retain a state during the invocation lifecycle. So, the code can be greatly simplified by extending a template instance instead of explicitly implementing the interface:
+
+```java
 private static class Sqrt extends TemplateInvocation<Double, Double> {
 
     public void onInput(final Double aDouble, @Nonnull final ResultChannel<Double> result) {
@@ -16,8 +48,6 @@ private static class Sqrt extends TemplateInvocation<Double, Double> {
     }
 }
 ```
-
-Note that most of the methods have an empty implementation since, in such a simple case, we don't need to retain a state during the invocation lifecycle. So, the code can be greatly simplified by extending a template instance instead of explicitly implementing the interface:
 
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
