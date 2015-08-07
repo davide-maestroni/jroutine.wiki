@@ -101,7 +101,10 @@ routine.asyncCall(81d);
 
 That is the most efficient way to build our routine since no reflection is involved and just one instance of the square root invocation will be employed.
 
+Have a look at the invocation [package][invocation package] for a complete list of the provided implementations.
+
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
 [overview proxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy/overview-summary.html#overview_description
 [overview android]:http://davide-maestroni.github.io/jroutine/javadoc/android/overview-summary.html#overview_description
+[invocation package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/gh/bmd/jrt/invocation/package-summary.html
