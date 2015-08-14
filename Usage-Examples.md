@@ -51,7 +51,7 @@ private static class Sqrt extends TemplateInvocation<Double, Double> {
 
 A template implementation is available in the library for most of the declared interfaces.
 
-Now we are ready to build an call a routine:
+Now we are ready to build and call a routine:
 
 ```java
 final Routine<Double, Double> routine = JRoutine.on(Invocations.factoryOf(Sqrt.class)).buildRoutine();
