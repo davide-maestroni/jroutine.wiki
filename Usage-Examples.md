@@ -37,7 +37,7 @@ private static class Sqrt implements Invocation<Double, Double> {
 }
 ```
 
-Note that most of the methods have an empty implementation since, in such a simple case, we don't need to retain a state during the invocation lifecycle. So, the code can be greatly simplified by extending a template instance instead of explicitly implementing the interface:
+Note that most of the methods have an empty implementation since, in such a simple case, we don't need to retain a state during the invocation lifecycle. So, the code can be greatly simplified by extending a template instance instead:
 
 ```java
 private static class Sqrt extends TemplateInvocation<Double, Double> {
