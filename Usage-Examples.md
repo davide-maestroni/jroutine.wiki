@@ -63,7 +63,7 @@ Note that the very same routine instance can be called several times with differ
 The built routine is based on a factory employing reflection to instantiate the invocation objects, though, it is possible to avoid reflection by explicitly implementing an invocation factory:
 
 ```java
-public static class SqrtFactory implements InvocationFactory<Double, Double> {
+public static class SqrtFactory extends InvocationFactory<Double, Double> {
 
     @Nonnull
     public Invocation<Double, Double> newInvocation() {
