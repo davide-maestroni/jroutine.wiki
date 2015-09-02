@@ -1,6 +1,7 @@
 ####5.1.0
 
 * Introduced routine builder targets
+* Removed synchronous runner configuration
 * Added ByteChannel implementation
 * Added ConfigurableChannelBuilder interface
 * Added support for proxy method returning the wrapping routine
