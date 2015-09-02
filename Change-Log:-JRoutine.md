@@ -1,3 +1,14 @@
+####5.0.0
+
+* Introduced routine builder targets
+* Added ByteChannel implementation
+* Added ConfigurableChannelBuilder interface
+* Added support for proxy method returning the wrapping routine
+* Invocation factories are now abstract classes
+* Now channels returned by the Channels utility classes honored the input/output channel configuration
+* Fixed recycling of invocation instances
+* Improved deadlock detection
+
 ####4.2.2
 
 * Code clean-up
