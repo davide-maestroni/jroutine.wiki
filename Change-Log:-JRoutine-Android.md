@@ -1,3 +1,13 @@
+####5.1.0
+
+* Introduced routine builder targets
+* Added ByteChannel implementation
+* Added ConfigurableChannelBuilder interface
+* Added support for proxy method returning the wrapping routine
+* Invocation factories are now abstract classes
+* Now channels returned by the Channels utility classes honored the input/output channel configuration
+* Fixed caching of Android proxy class instances
+
 ####4.4.0
 
 * Added support for result stale time in loader routines
