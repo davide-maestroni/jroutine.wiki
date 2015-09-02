@@ -1,6 +1,6 @@
 The module overview pages ([JRoutine][overview], [JRoutine-Proxy][overview proxy] and [JRoutine-Android][overview android]) already contain good examples on how to use the library classes in order to achieve asynchronous processing. 
 
-Moreover, the project contains an additional [sample][sample] module showing how it is possible to implement a file downloader by just implementing 4 classes.
+Moreover, the project contains an additional [sample][sample] module showing how it is possible to implement a file downloader by just implementing 3 classes.
 
 #####1. Invocations
 
