@@ -1,3 +1,7 @@
+####5.1.0
+
+* Removed synchronous runner configuration
+
 ####5.0.0
 
 * Introduced routine builder targets
