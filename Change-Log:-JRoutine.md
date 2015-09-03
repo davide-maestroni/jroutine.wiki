@@ -1,6 +1,7 @@
 ####5.1.0
 
 * Removed synchronous runner configuration
+* Fixed equals and hashCode implementations
 
 ####5.0.0
 
@@ -10,8 +11,8 @@
 * Added support for proxy method returning the wrapping routine
 * Invocation factories are now abstract classes
 * Now channels returned by the Channels utility classes honored the input/output channel configuration
-* Fixed recycling of invocation instances
 * Improved deadlock detection
+* Fixed recycling of invocation instances
 
 ####4.2.2
 
