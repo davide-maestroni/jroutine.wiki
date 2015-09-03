@@ -2,12 +2,14 @@
 
 * Introduced routine builder targets
 * Removed synchronous runner configuration
-* Added ByteChannel implementation
+* Added ParcelableByteChannel implementation
 * Added ConfigurableChannelBuilder interface
 * Added support for proxy method returning the wrapping routine
 * Invocation factories are now abstract classes
 * Now channels returned by the Channels utility classes honored the input/output channel configuration
 * Fixed caching of Android proxy class instances
+* Fixed streaming of inputs in service routines
+* Fixed equals and hashCode implementations
 
 ####4.4.0
 
