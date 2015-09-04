@@ -9,6 +9,7 @@
 * Invocation factories are now abstract classes
 * Now channels returned by the Channels utility classes honored the input/output channel configuration
 * Fixed equals and hashCode implementations
+* Fixed recycling of invocation instances
 * Fixed caching of Android proxy class instances
 * Fixed streaming of inputs in service routines
 
