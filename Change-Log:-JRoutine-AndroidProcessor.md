@@ -4,6 +4,8 @@
 * Introduced routine builder targets
 * Added support for proxy method returning the wrapping routine
 * Fixed recycling of invocation instances
+* Fixed caching of Android proxy class instances
+* Fixed streaming of inputs in service routines
 
 ####4.4.0
 
