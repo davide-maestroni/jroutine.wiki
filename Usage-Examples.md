@@ -111,4 +111,4 @@ There are three possible ways of invoking a routine, namely: asynchronous, synch
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
 [overview proxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy/overview-summary.html#overview_description
 [overview android]:http://davide-maestroni.github.io/jroutine/javadoc/android/overview-summary.html#overview_description
-[invocation package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/gh/bmd/jrt/invocation/package-summary.html
+[invocation package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/invocation/package-summary.html
