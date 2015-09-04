@@ -1,6 +1,6 @@
 ####5.1.0
 
-* Renamed base package to com.github.dm
+* Renamed base package to _com.github.dm_
 * Removed synchronous runner configuration
 * Fixed equals and hashCode implementations
 
