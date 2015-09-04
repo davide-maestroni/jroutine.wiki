@@ -1,5 +1,6 @@
 ####5.1.0
 
+* Renamed base package to _com.github.dm_
 * Introduced routine builder targets
 * Removed synchronous runner configuration
 * Added ParcelableByteChannel implementation
