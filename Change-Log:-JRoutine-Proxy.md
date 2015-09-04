@@ -3,7 +3,6 @@
 * Renamed base package to _com.github.dm_
 * Introduced routine builder targets
 * Added support for proxy method returning the wrapping routine
-* Improved deadlock detection
 * Fixed recycling of invocation instances
 
 ####4.2.0
