@@ -1,3 +1,10 @@
+####5.1.0
+
+* Renamed base package to _com.github.dm_
+* Introduced routine builder targets
+* Added support for proxy method returning the wrapping routine
+* Fixed recycling of invocation instances
+
 ####4.2.0
 
 * Updated dependency version
