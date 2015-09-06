@@ -1,3 +1,7 @@
+####5.2.0
+
+* Added hasPendingInputs method to InputChannel interface
+
 ####5.1.0
 
 * Renamed base package to _com.github.dm_
