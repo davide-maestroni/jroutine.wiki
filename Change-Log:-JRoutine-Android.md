@@ -1,3 +1,9 @@
+####5.2.0
+
+* Implemented deadlock detection when streaming inputs to loader routines
+* Routine builder creation is now fluent
+* Fixed documentation
+
 ####5.1.0
 
 * Renamed base package to _com.github.dm_
