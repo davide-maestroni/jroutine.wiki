@@ -1,3 +1,7 @@
+####5.2.0
+
+* Updated dependency version
+
 ####5.1.0
 
 * Renamed base package to _com.github.dm_
