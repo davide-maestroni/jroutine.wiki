@@ -1,3 +1,8 @@
+####5.2.0
+
+* Routine builder creation is now fluent
+* Fixed documentation
+
 ####5.1.0
 
 * Renamed base package to _com.github.dm_
