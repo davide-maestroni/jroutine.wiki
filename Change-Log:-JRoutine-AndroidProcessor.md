@@ -1,3 +1,8 @@
+####5.3.0
+
+* Added isEmpty() method to Channel interface
+* Some classes and methods have been renamed
+
 ####5.2.0
 
 * Routine builder creation is now fluent
