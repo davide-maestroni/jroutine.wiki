@@ -1,6 +1,11 @@
+####5.3.0
+
+* Added isEmpty() method to Channel interface
+* Some classes and methods have been renamed
+
 ####5.2.0
 
-* Added hasPendingInputs method to InputChannel interface
+* Added hasPendingInputs() method to InputChannel interface
 
 ####5.1.0
 
