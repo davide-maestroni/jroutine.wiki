@@ -1,3 +1,7 @@
+####5.3.1
+
+* Fixed file templates
+
 ####5.3.0
 
 * Added isEmpty() method to Channel interface
