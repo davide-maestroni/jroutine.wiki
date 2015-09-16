@@ -1,3 +1,7 @@
+####5.4.0
+
+* Added generics to invocation target classes
+
 ####5.3.0
 
 * Added isEmpty() method to Channel interface
