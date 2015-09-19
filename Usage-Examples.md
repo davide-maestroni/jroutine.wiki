@@ -105,7 +105,53 @@ Have a look at the [invocation package][invocation package] for a complete list 
 
 #####2. Invocation modes
 
-There are three possible ways of invoking a routine, namely: asynchronous, synchronous and parallel.
+There are three possible ways of invoking a routine, namely: synchronous, asynchronous and parallel.
+
+The synchronous mode does not involved any background thread. All the processing related to the routine invocation is executed in the calling one. Note, however, that the invocation might not complete immediately. In fact, the extreme flexibility of the architecture allows other routines to be invoked, with different modes, from within an invocation. Still, the synchronous mode is useful during concatenation of routine invocations and for testing.
+
+The asynchronous mode is the common way to invoke a routine. The processing will happen in dedicated threads, based on the specific Runner implementation (more on that below). All the inputs will be passed to the same invocation instances.
+
+Finally, the parallel mode provides an easy but powerful way to leverage multi-core machines. Each input will be passed, in parallel, to a different invocation instance, and the results are then collected. The number of concurrent thread employed will depend on the specific routine configuration.
+
+For example, if we want to sum the square root of a sequence of number, we first define a sum invocation:
+
+```java
+private static class Sum extends TemplateInvocation<Double, Double> {
+
+    private double mSum;
+
+    public void onInitialize() {
+
+        mSum = 0;
+    }
+
+    public void onInput(final Double aDouble, @Nonnull final ResultChannel<Double> result) {
+
+        mSum += aDouble;
+    }
+
+    public void onResult(@Nonnull final ResultChannel<Double> result) {
+
+        result.pass(mSum);
+    }
+}
+```
+
+Then we create and call the routines like this:
+
+```java
+final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
+final Routine<Double, Double> sum = JRoutine.on(Invocation.factoryOf(Sum.class)).buildRoutine();
+sum.syncCall(sqrt.parallelCall(doubles));
+```
+
+Or, in an equivalent way:
+
+```java
+final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
+final Routine<Double, Double> sum = JRoutine.on(Invocation.factoryOf(Sum.class)).buildRoutine();
+sqrt.parallelCall(doubles).passTo(sum.syncInvoke());
+```
 
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
