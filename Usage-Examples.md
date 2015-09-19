@@ -155,7 +155,7 @@ sqrt.parallelCall(doubles).passTo(sum.syncInvoke());
 
 Note that the sum routine is invoked in synchronous mode, that is, the processing happens in the calling thread which, in our case, is one of those employed by the parallel invocation. That means that, for each input, the root square is computed and then added to the total sum in the same thread. Invoking the sum routine in asynchronous mode would have cause the sum operation to happen asynchronously in a different thread.
 
-#####2. Channels
+#####3. Channels
 
 In order to leverage the flexibility of the JRoutine library, it is important to fully understand the channel objects. A channel is essentially a queue of data used to communicate with the routine invocation. Invoking a routine creates an input channel through which it is possible to pass input data to that specific invocation. Closing the input channel results in the creation of the output one, through which it is possible to read the outputs coming from the invocation processing.
 
@@ -225,10 +225,41 @@ new Thread() {
 
 The [Channels][channels] and [ByteChannel][byte channel] utility classes provides several methods to enable more advanced uses of the basic channel implementations.
 
+#####4. Configuration
+
+Every implementation of a routine builder supports one or more configurations. The base builder can be configured by calling the _invocations()_ method. One of the most important option is the runner implementation to be used by the routine. 
+
+The runner is the object responsible for the execution of the routine invocations in one or more background threads. By default, every routine share the same runner.
+
+It is possible to modify the example above so to make the processing happen in a dedicated thread pool:
+
+```java
+final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt())
+                                             .invocations()
+                                             .withRunner(Runners.poolRunner(4))
+                                             .set()
+                                             .buildRoutine();
+final Routine<Double, Double> sum = JRoutine.on(Invocations.factoryOf(Sum.class)).buildRoutine();
+sqrt.parallelCall(doubles)
+    .passTo(sum.syncInvoke())
+    .result()
+    .passTo(new TemplateOutputConsumer<Double>() {
+
+        @Override
+        public void onOutput(final Double output) {
+
+            System.out.println("SUM = " + output);
+        }
+    });
+```
+
+Have a look at the [runner package][runner package] for utility classes and runner implementations.
+
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
 [overview proxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy/overview-summary.html#overview_description
 [overview android]:http://davide-maestroni.github.io/jroutine/javadoc/android/overview-summary.html#overview_description
 [invocation package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/invocation/package-summary.html
+[runner package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/runner/package-summary.html
 [channels]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/core/Channels.html
 [byte channel]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/core/ByteChannel.html
