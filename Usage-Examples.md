@@ -253,13 +253,14 @@ sqrt.parallelCall(doubles)
     });
 ```
 
-Have a look at the [runner package][runner package] for utility classes and runner implementations.
+Have a look at the [builder package][builder package] for a list of configuration classes, and at the [runner package][runner package] for utility classes and runner implementations.
 
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
 [overview proxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy/overview-summary.html#overview_description
 [overview android]:http://davide-maestroni.github.io/jroutine/javadoc/android/overview-summary.html#overview_description
 [invocation package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/invocation/package-summary.html
+[builder package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/builder/package-summary.html
 [runner package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/runner/package-summary.html
 [channels]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/core/Channels.html
 [byte channel]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/core/ByteChannel.html
