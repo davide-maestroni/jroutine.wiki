@@ -111,7 +111,7 @@ The synchronous mode does not involved any background thread. All the processing
 
 The asynchronous mode is the common way to invoke a routine. The processing will happen in dedicated threads, based on the specific Runner implementation (more on that below). All the inputs will be passed to the same invocation instances.
 
-Finally, the parallel mode provides an easy but powerful way to leverage multi-core machines. Each input will be passed, in parallel, to a different invocation instance, and the results are then collected. The number of concurrent thread employed will depend on the specific routine configuration.
+Finally, the parallel mode provides an easy but powerful way to leverage multi-core machines. Each input is be passed, in parallel, to a different invocation instance, and the results are then collected. The processing order is not guaranteed, since each operation might happen in a different thread. The number of concurrent threads employed will depend on the specific routine configuration.
 
 For example, if we want to sum the square root of a sequence of number, we first define a sum invocation:
 
@@ -137,7 +137,7 @@ private static class Sum extends TemplateInvocation<Double, Double> {
 }
 ```
 
-Then we create and call the routines like this:
+In such case the final result does not depend on the processing order, so we create and call the routines like this:
 
 ```java
 final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
@@ -152,6 +152,8 @@ final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
 final Routine<Double, Double> sum = JRoutine.on(Invocations.factoryOf(Sum.class)).buildRoutine();
 sqrt.parallelCall(doubles).passTo(sum.syncInvoke());
 ```
+
+Note that the sum routine is invoked in synchronous mode, that is, the processing happens in the calling thread which, in our case, is one of those employed by the parallel invocation. That means that, for each input, the root square is computed and then added to the total sum in the same thread. Invoking the sum routine in asynchronous mode would have cause the sum operation to happen asynchronously in a different thread.
 
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
