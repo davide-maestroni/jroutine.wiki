@@ -190,8 +190,12 @@ sqrt.parallelCall(doubles)
 
 Note that, by employing a custom implementation of an output consumer we don't need to explicitly wait on the calling thread, but it will be the output channel itself to notify the consumer of incoming data.
 
+The [Channels][channels] and [ByteChannel][byte channel] utility classes provides several methods to enable more advanced uses of the basic channel implementations.
+
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
 [overview proxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy/overview-summary.html#overview_description
 [overview android]:http://davide-maestroni.github.io/jroutine/javadoc/android/overview-summary.html#overview_description
 [invocation package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/invocation/package-summary.html
+[channels]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/core/Channels.html
+[byte channel]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/core/ByteChannel.html
