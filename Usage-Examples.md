@@ -255,6 +255,10 @@ sqrt.parallelCall(doubles)
 
 Have a look at the [builder package][builder package] for a list of configuration classes, and at the [runner package][runner package] for utility classes and runner implementations.
 
+#####5. Proxy routines
+
+Implementing an invocation class is not the only way to achieve background processing.
+
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
 [overview proxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy/overview-summary.html#overview_description
