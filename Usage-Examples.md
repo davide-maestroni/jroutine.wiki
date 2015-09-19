@@ -170,7 +170,7 @@ final double result = sqrt.parallelCall(doubles).passTo(sum.syncInvoke()).result
 System.out.println("SUM = " + result);
 ```
 
-Where the method _eventually()_ tells the output channel to block indefinitely for results. Or, more efficiently, we can bind an output consumer:
+Where the method _eventually()_ tells the output channel to block indefinitely while waiting for results. Or, more efficiently, we can bind an output consumer:
 
 ```java
 final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
