@@ -188,7 +188,40 @@ sqrt.parallelCall(doubles)
     });
 ```
 
-Note that, by employing a custom implementation of an output consumer we don't need to explicitly wait on the calling thread, but it will be the output channel itself to notify the consumer of incoming data.
+Note that, by employing a custom implementation of an output consumer, we don't need to explicitly wait on the calling thread, but it will be the output channel itself to notify the consumer of incoming data.
+
+A special channel, not linked to any invocation, can be created to handle the cases in which input and output need to be decoupled. A transport channel is both an input and an output channel, and, on the contrary of the invocation input channel, it must be explicitly closed.
+
+For instance, if the inputs come from a different thread, the previous example can become:
+
+```java
+final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
+final Routine<Double, Double> sum = JRoutine.on(Invocations.factoryOf(Sum.class)).buildRoutine();
+final TransportChannel<Double> channel = JRoutine.transport().buildChannel();
+sqrt.parallelCall(channel)
+    .passTo(sum.syncInvoke())
+    .result()
+    .passTo(new TemplateOutputConsumer<Double>() {
+
+        @Override
+        public void onOutput(final Double output) {
+
+            System.out.println("SUM = " + output);
+        }
+    });
+
+new Thread() {
+
+    public void run() {
+
+        //...
+        channel.pass(aDouble);
+        //...
+        channel.pass(aDouble).close();
+    }
+
+}.start();
+```
 
 The [Channels][channels] and [ByteChannel][byte channel] utility classes provides several methods to enable more advanced uses of the basic channel implementations.
 
