@@ -141,7 +141,7 @@ Then we create and call the routines like this:
 
 ```java
 final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
-final Routine<Double, Double> sum = JRoutine.on(Invocation.factoryOf(Sum.class)).buildRoutine();
+final Routine<Double, Double> sum = JRoutine.on(Invocations.factoryOf(Sum.class)).buildRoutine();
 sum.syncCall(sqrt.parallelCall(doubles));
 ```
 
@@ -149,7 +149,7 @@ Or, in an equivalent way:
 
 ```java
 final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
-final Routine<Double, Double> sum = JRoutine.on(Invocation.factoryOf(Sum.class)).buildRoutine();
+final Routine<Double, Double> sum = JRoutine.on(Invocations.factoryOf(Sum.class)).buildRoutine();
 sqrt.parallelCall(doubles).passTo(sum.syncInvoke());
 ```
 
