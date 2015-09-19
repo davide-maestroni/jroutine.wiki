@@ -157,7 +157,38 @@ Note that the sum routine is invoked in synchronous mode, that is, the processin
 
 #####2. Channels
 
-In order to leverage the flexibility of the JRoutine library, it is important to fully understand the channel objects. A channel is essentially a queue of data used to communicate with the routine invocation. Invoking a routine creates an input channel through which it is possible to pass input data to that specific invocation. Then, closing the input channel results in the creation of the output one, through which it is possible to read the outputs coming from the invocation processing.
+In order to leverage the flexibility of the JRoutine library, it is important to fully understand the channel objects. A channel is essentially a queue of data used to communicate with the routine invocation. Invoking a routine creates an input channel through which it is possible to pass input data to that specific invocation. Closing the input channel results in the creation of the output one, through which it is possible to read the outputs coming from the invocation processing.
+
+It is possible to concatenate invocations by passing the output channel of the first to the input channel of the second one (like in the above example). Though, it is also possible to invoke a routine from within an invocation and pass the outputs to the result channel. It is also possible to pass more than one output channel to an input, though, an output channel can be bound to only one consumer, be it an input channel or a custom output consumer.
+
+For example, we can print the result of the previous example like this:
+
+```java
+final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
+final Routine<Double, Double> sum = JRoutine.on(Invocations.factoryOf(Sum.class)).buildRoutine();
+final double result = sqrt.parallelCall(doubles).passTo(sum.syncInvoke()).result().eventually().next();
+System.out.println("SUM = " + result);
+```
+
+Where the method _eventually()_ tells the output channel to block indefinitely for results. Or, more efficiently, we can bind an output consumer:
+
+```java
+final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
+final Routine<Double, Double> sum = JRoutine.on(Invocations.factoryOf(Sum.class)).buildRoutine();
+sqrt.parallelCall(doubles)
+    .passTo(sum.syncInvoke())
+    .result()
+    .passTo(new TemplateOutputConsumer<Double>() {
+
+        @Override
+        public void onOutput(final Double output) {
+
+            System.out.println("SUM = " + output);
+        }
+    });
+```
+
+Note that, by employing a custom implementation of an output consumer we don't need to explicitly wait on the calling thread, but it will be the output channel itself to notify the consumer of incoming data.
 
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
