@@ -1,3 +1,11 @@
+####5.5.0
+
+* Fixed discovery of target method
+* Fixed Alias annotation validation
+* Re-factory of share annotation: now it supports a list of strings identifying the shared fields
+* Moved invocation mode selection to a dedicate annotation (Invoke)
+* Added annotations enabling the specialized configuration of a routine wrapping a method
+
 ####5.4.0
 
 * Added generics to invocation target classes
