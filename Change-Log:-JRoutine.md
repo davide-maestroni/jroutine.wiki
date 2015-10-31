@@ -1,3 +1,17 @@
+####5.5.0
+
+* Replaced nullity annotations with IntelliJ IDEA ones, which are not retained at runtime
+* Implemented support for functional builder of routines
+* Now a parallel invocation with no inputs is called at least once on result
+* Added next(int) and skip(int) methods to OutputChannel interface
+* TransportChannel interface is now an IOChannel with inputs and outputs of the same type
+* Moved support for streaming channel to Channels utility class
+* Re-factory of share annotation: now it supports a list of strings identifying the shared fields
+* Moved invocation mode selection to a dedicate annotation (Invoke)
+* Added annotations enabling the specialized configuration of a routine wrapping a method
+* Added addition, subtraction, since and until methods to time utility classes
+* Fixed documentation
+
 ####5.4.0
 
 * Added generics to invocation target classes
