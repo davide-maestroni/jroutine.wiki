@@ -1,3 +1,7 @@
+####5.5.1
+
+* Fixed documentation
+
 ####5.5.0
 
 * Replaced nullity annotations with IntelliJ IDEA ones, which are not retained at runtime
