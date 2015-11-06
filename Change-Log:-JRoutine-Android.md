@@ -1,3 +1,8 @@
+####5.6.0
+
+* Added LogLevel annotation
+* Removed dependencies on ClassToken from service routine builder classes
+
 ####5.5.0
 
 * Replaced nullity annotations with IntelliJ IDEA ones, which are not retained at runtime
