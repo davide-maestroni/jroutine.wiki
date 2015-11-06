@@ -1,7 +1,11 @@
+####5.6.0
+
+* Added LogLevel annotation
+
 ####5.5.0
 
 * Fixed discovery of target method
-* Fixed Alias annotation validation
+* Fixed Alias annotation validatio
 * Re-factory of share annotation: now it supports a list of strings identifying the shared fields
 * Moved invocation mode selection to a dedicate annotation (Invoke)
 * Added annotations enabling the specialized configuration of a routine wrapping a method
