@@ -159,18 +159,18 @@ Note that the sum routine is invoked in synchronous mode, that is, the processin
 
 In order to leverage the flexibility of the JRoutine library, it is important to fully understand the channel objects. A channel is essentially a queue of data used to communicate with the routine invocation. Invoking a routine creates an input channel through which it is possible to pass input data to that specific invocation. Closing the input channel results in the creation of the output one, through which it is possible to read the outputs coming from the invocation processing.
 
-It is possible to concatenate invocations by passing the output channel of the first to the input channel of the second one (like in the above example). Though, it is also possible to invoke a routine from within an invocation and pass the outputs to the result channel. It is also possible to pass more than one output channel to an input, though, an output channel can be bound to only one consumer, be it an input channel or a custom output consumer.
+It is possible to concatenate invocations by passing the output channel of the first to the input channel of the second one (like in the above example). Though, it is also possible to invoke a routine from within an invocation and pass the outputs to the result channel. Besides, it is possible to pass more than one output channel to an input one. Nevertheless, an output channel can be bound to only one consumer, be it an input channel or a custom output consumer.
 
 For example, we can print the result of the previous example like this:
 
 ```java
 final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
 final Routine<Double, Double> sum = JRoutine.on(Invocations.factoryOf(Sum.class)).buildRoutine();
-final double result = sqrt.parallelCall(doubles).passTo(sum.syncInvoke()).result().eventually().next();
+final double result = sqrt.parallelCall(doubles).passTo(sum.syncInvoke()).result().afterMax(seconds(1)).next();
 System.out.println("SUM = " + result);
 ```
 
-Where the method _eventually()_ tells the output channel to block indefinitely while waiting for results. Or, more efficiently, we can bind an output consumer:
+Where the method _afterMax()_ tells the output channel to block for at maximum the specified time while waiting for results. Or, more efficiently, we can bind an output consumer:
 
 ```java
 final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
@@ -190,7 +190,7 @@ sqrt.parallelCall(doubles)
 
 Note that, by employing a custom implementation of an output consumer, we don't need to explicitly wait on the calling thread, but it will be the output channel itself to notify the consumer of incoming data.
 
-A special channel, not linked to any invocation, can be created to handle the cases in which input and output need to be decoupled. A transport channel is both an input and an output channel, and, on the contrary of the invocation input channel, it must be explicitly closed.
+A special channel, not linked to any invocation, can be created to handle the cases in which input and output need to be decoupled. An I/O channel is both an input and an output channel, and, on the contrary of the invocation input channel, it must be explicitly closed.
 
 For instance, if the inputs come from a different thread, the previous example can become:
 
