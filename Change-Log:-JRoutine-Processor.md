@@ -1,3 +1,7 @@
+####5.6.0
+
+* Added LogLevel annotation
+
 ####5.5.0
 
 * Fixed discovery of target method
