@@ -197,7 +197,7 @@ For instance, if the inputs come from a different thread, the previous example c
 ```java
 final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
 final Routine<Double, Double> sum = JRoutine.on(Invocations.factoryOf(Sum.class)).buildRoutine();
-final TransportChannel<Double> channel = JRoutine.transport().buildChannel();
+final IOChannel<Double, Double> channel = JRoutine.io().buildChannel();
 sqrt.parallelCall(channel)
     .passTo(sum.syncInvoke())
     .result()
