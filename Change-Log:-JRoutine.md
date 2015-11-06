@@ -1,3 +1,8 @@
+####5.6.0
+
+* Added LogLevel annotation
+* Fixed ClassToken implementation
+
 ####5.5.1
 
 * Fixed documentation
