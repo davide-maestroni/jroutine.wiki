@@ -1,6 +1,6 @@
 The module overview pages ([JRoutine][overview], [JRoutine-Proxy][overview proxy] and [JRoutine-Android][overview android]) already contain good examples on how to use the library classes in order to achieve asynchronous processing. 
 
-Moreover, the project contains an additional [sample][sample] module showing how it is possible to implement a file downloader by just implementing 3 classes.
+Moreover, the project contains an additional [sample][sample] module showing how it is possible to build a file downloader by just implementing 3 classes.
 
 #####1. Invocations
 
@@ -60,7 +60,7 @@ routine.asyncCall(81d);
 
 Note that the very same routine instance can be called several times with different inputs, thus avoiding the need to recreate it.
 
-The built routine is based on a factory employing reflection to instantiate the invocation objects, though, it is possible to avoid reflection by explicitly implementing an invocation factory:
+The built routine is based on a factory employing reflection to instantiate the invocation objects, though, it is possible to avoid reflection at all by explicitly implementing an invocation factory:
 
 ```java
 public static class SqrtFactory extends InvocationFactory<Double, Double> {
@@ -80,7 +80,7 @@ final Routine<Double, Double> routine = JRoutine.on(new SqrtFactory()).buildRout
 routine.asyncCall(81d);
 ```
 
-The implemented factory will provide a new invocation instance each time it is required. Though, in our case, since the invocation does not retain any internal state and just transform each input in an output, it would not really be necessary to have different instances. In case your specific invocation implementation is stateless and produce 0 or more results for each output, consider extending a filter invocation class:
+The implemented factory will provide a new invocation instance each time it is required. Though, in our case, since the invocation does not retain any internal state and just transforms each input in an output, it would not really be necessary to employ different instances. In case your specific invocation implementation is stateless and produce 0 or more results for each output, consider extending a filter invocation class:
 
 ```java
 private static class Sqrt extends FilterInvocation<Double, Double> {
@@ -107,11 +107,11 @@ Have a look at the [invocation package][invocation package] for a complete list 
 
 There are three possible ways of invoking a routine, namely: synchronous, asynchronous and parallel.
 
-The synchronous mode does not involved any background thread. All the processing related to the routine invocation is executed in the calling one. Note, however, that the invocation might not complete immediately. In fact, the extreme flexibility of the architecture allows other routines to be invoked, with different modes, from within an invocation. Still, the synchronous mode is useful during concatenation of routine invocations and for testing.
+The synchronous mode does not involve any background thread. All the processing related to the routine invocation is executed in the calling one. Note, however, that the invocation might not complete immediately. In fact, the extreme flexibility of the architecture allows other routines to be invoked, with different modes, from within an invocation. Still, the synchronous mode is useful during concatenation of routine invocations and for testing.
 
-The asynchronous mode is the common way to invoke a routine. The processing will happen in dedicated threads, based on the specific Runner implementation (more on that below). All the inputs will be passed to the same invocation instances.
+The asynchronous mode is the common way to invoke a routine. The processing will happen in dedicated threads, based on the specific Runner implementation (more on that below). All the inputs coming from the same input channel will be passed to the same invocation instance.
 
-Finally, the parallel mode provides an easy but powerful way to leverage multi-core machines. Each input is be passed, in parallel, to a different invocation instance, and the results are then collected. The processing order is not guaranteed, since each operation might happen in a different thread. The number of concurrent threads employed will depend on the specific routine configuration.
+Finally, the parallel mode provides an easy but powerful way to leverage multi-core machines. Each input is passed, in parallel, to a different invocation instance, and the results are then collected. The processing order is not guaranteed, since each operation might happen in a different thread. The number of concurrent threads employed will depend on the specific routine configuration.
 
 For example, if we want to sum the square root of a sequence of number, we first define a sum invocation:
 
@@ -153,15 +153,15 @@ final Routine<Double, Double> sum = JRoutine.on(Invocations.factoryOf(Sum.class)
 sqrt.parallelCall(doubles).passTo(sum.syncInvoke());
 ```
 
-Note that the sum routine is invoked in synchronous mode, that is, the processing happens in the calling thread which, in our case, is one of those employed by the parallel invocation. That means that, for each input, the root square is computed and then added to the total sum in the same thread. Invoking the sum routine in asynchronous mode would have cause the sum operation to happen asynchronously in a different thread.
+Note that the sum routine is invoked in synchronous mode, that is, the processing happens in the calling thread which, in our case, is one of those employed by the parallel invocations. That means that, for each input, the root square is computed and then added to the total sum in the same thread. Invoking the sum routine in asynchronous mode would have cause the sum operation to happen asynchronously in a different thread.
 
 #####3. Channels
 
 In order to leverage the flexibility of the JRoutine library, it is important to fully understand the channel objects. A channel is essentially a queue of data used to communicate with the routine invocation. Invoking a routine creates an input channel through which it is possible to pass input data to that specific invocation. Closing the input channel results in the creation of the output one, through which it is possible to read the outputs coming from the invocation processing.
 
-It is possible to concatenate invocations by passing the output channel of the first to the input channel of the second one (like in the above example). Though, it is also possible to invoke a routine from within an invocation and pass the outputs to the result channel. Besides, it is possible to pass more than one output channel to an input one. Nevertheless, an output channel can be bound to only one consumer, be it an input channel or a custom output consumer.
+It is possible to concatenate invocations by passing the output channel of the first to the input channel of the second one (like in the above example). Though, it is also possible to invoke a routine from within an invocation and pass the outputs to the result channel. Finally, it is possible to pass more than one output channel to an input one. Nevertheless, an output channel can be bound to only one consumer, be it an input channel or a custom output consumer.
 
-For example, we can print the result of the previous example like this:
+For instance, we can print the result of the previous example like this:
 
 ```java
 final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
@@ -190,7 +190,7 @@ sqrt.parallelCall(doubles)
 
 Note that, by employing a custom implementation of an output consumer, we don't need to explicitly wait on the calling thread, but it will be the output channel itself to notify the consumer of incoming data.
 
-A special channel, not linked to any invocation, can be created to handle the cases in which input and output need to be decoupled. An I/O channel is both an input and an output channel, and, on the contrary of the invocation input channel, it must be explicitly closed.
+A special channel, not linked to any invocation, can be created to handle the cases in which inputs and outputs need to be decoupled. An I/O channel is both an input and an output channel, and, on the contrary of the invocation input channel, it must be explicitly closed.
 
 For instance, if the inputs come from a different thread, the previous example can become:
 
@@ -223,13 +223,13 @@ new Thread() {
 }.start();
 ```
 
-The [Channels][channels] and [ByteChannel][byte channel] utility classes provides several methods to enable more advanced uses of the basic channel implementations.
+The [Channels][channels] and [ByteChannel][byte channel] utility classes provide several methods to enable more advanced uses of the basic channel implementations.
 
 #####4. Configuration
 
 Every implementation of a routine builder supports one or more configurations. The base builder can be configured by calling the _invocations()_ method. One of the most important option is the runner implementation to be used by the routine. 
 
-The runner is the object responsible for the execution of the routine invocations in one or more background threads. By default, every routine share the same runner.
+The runner is the object responsible for the execution of the routine invocations in one or more background threads. By default, every routine shares the same runner.
 
 It is possible to modify the example above so to make the processing happen in a dedicated thread pool:
 
@@ -257,7 +257,51 @@ Have a look at the [builder package][builder package] for a list of configuratio
 
 #####5. Proxy routines
 
-Implementing an invocation class is not the only way to achieve background processing.
+Implementing an invocation class is not the only way to achieve background processing. The library provides few ways to invoke methods of existing objects asynchronously, by wrapping them into dedicated routines.
+
+The simplest way is to employ reflection through the dedicated builder classes:
+
+```java
+final Object o = new Object();
+final Routine<Void, String> toString = JRoutine.on(instance(o)).method("toString");
+toString.asyncCall()
+        .passTo(new TemplateOutputConsumer<String>() {
+
+            @Override
+            public void onOutput(final String output) {
+
+                System.out.println(output);
+            }
+        });
+```
+
+While, a more advanced use, involves the creation of a proxy object whose methods will mirror the target object ones. In order to employ such feature, first of all the proxy interface needs to be defined:
+
+```java
+public interface ToString {
+
+    @Output
+    OutputChannel<String> toString();
+}
+```
+
+As you may notice, the interface makes use of an annotation to modify the original signature of the target method, so that the output will be delivered inside an output channel. The above example becomes:
+
+```java
+final Object o = new Object();
+final ToString toString = JRoutine.on(instance(o)).buildProxy(ToString.class);
+toString.toString()
+        .passTo(new TemplateOutputConsumer<String>() {
+
+            @Override
+            public void onOutput(final String output) {
+
+                System.out.println(output);
+            }
+        });
+```
+
+Please refer to the [annotation package][annotation package] for a list of available annotations and their specific use.
 
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
@@ -268,3 +312,4 @@ Implementing an invocation class is not the only way to achieve background proce
 [runner package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/runner/package-summary.html
 [channels]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/core/Channels.html
 [byte channel]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/core/ByteChannel.html
+[annotation package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/annotation/package-summary.html
