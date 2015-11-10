@@ -286,7 +286,7 @@ public interface ToString {
 }
 ```
 
-As you may notice, the interface makes use of an annotation to identify the target method and to modify its original signature, so that the output will be delivered inside an output channel. The above example becomes:
+As you may notice, the interface makes use of annotations to identify the target method and to modify its original signature, so that the output will be delivered inside an output channel. The above example becomes:
 
 ```java
 final Object o = new Object();
