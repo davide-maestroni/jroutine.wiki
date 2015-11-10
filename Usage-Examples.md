@@ -73,7 +73,7 @@ public static class SqrtFactory extends InvocationFactory<Double, Double> {
 }
 ```
 
-Then the routine can be built like this:
+Then, the routine can be built like this:
 
 ```java
 final Routine<Double, Double> routine = JRoutine.on(new SqrtFactory()).buildRoutine();
@@ -159,7 +159,7 @@ Note that the sum routine is invoked in synchronous mode, that is, the processin
 
 In order to leverage the flexibility of the JRoutine library, it is important to fully understand the channel objects. A channel is essentially a queue of data used to communicate with the routine invocation. Invoking a routine creates an input channel through which it is possible to pass input data to that specific invocation. Closing the input channel results in the creation of the output one, through which it is possible to read the outputs coming from the invocation processing.
 
-It is possible to concatenate invocations by passing the output channel of the first to the input channel of the second one (like in the above example). Though, it is also possible to invoke a routine from within an invocation and pass the outputs to the result channel. Finally, it is possible to pass more than one output channel to an input one. Nevertheless, an output channel can be bound to only one consumer, be it an input channel or a custom output consumer.
+It is possible to concatenate invocations by passing the output channel of the first to the input channel of the second one (like in the above example). Though, it is also possible to invoke a routine from within an invocation and pass the outputs to the result channel. Finally, it is possible to pass more output channels to an input one. Nevertheless, an output channel can be bound to only one consumer, be it an input channel or a custom output consumer.
 
 For instance, we can print the result of the previous example like this:
 
@@ -170,7 +170,7 @@ final double result = sqrt.parallelCall(doubles).passTo(sum.syncInvoke()).result
 System.out.println("SUM = " + result);
 ```
 
-Where the method _afterMax()_ tells the output channel to block for at maximum the specified time while waiting for results. Or, more efficiently, we can bind an output consumer:
+Where the method _afterMax()_ tells the output channel to block for at maximum the specified time while waiting for results, and _next()_ reads the first available result. Or, more efficiently, we can bind an output consumer:
 
 ```java
 final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
@@ -227,7 +227,7 @@ The [Channels][channels] and [ByteChannel][byte channel] utility classes provide
 
 #####4. Configuration
 
-Every implementation of a routine builder supports one or more configurations. The base builder can be configured by calling the _invocations()_ method. One of the most important option is the runner implementation to be used by the routine. 
+Every implementation of a routine builder supports one or more configurations. The base builder can be configured by calling the _invocations()_ method. One of the most important option is the runner instance to be used by the routine. 
 
 The runner is the object responsible for the execution of the routine invocations in one or more background threads. By default, every routine shares the same runner.
 
@@ -257,7 +257,7 @@ Have a look at the [builder package][builder package] for a list of configuratio
 
 #####5. Proxy routines
 
-Implementing an invocation class is not the only way to achieve background processing. The library provides few ways to invoke methods of existing objects asynchronously, by wrapping them into dedicated routines.
+Implementing an invocation class is not the only way to achieve background processing. The library provides a few ways to invoke methods of existing objects asynchronously, by wrapping them into dedicated routines.
 
 The simplest way is to employ reflection through the dedicated builder classes:
 
@@ -281,16 +281,17 @@ While, a more advanced use, involves the creation of a proxy object whose method
 public interface ToString {
 
     @Output
-    OutputChannel<String> toString();
+    @Alias("toString")
+    OutputChannel<String> asyncToString();
 }
 ```
 
-As you may notice, the interface makes use of an annotation to modify the original signature of the target method, so that the output will be delivered inside an output channel. The above example becomes:
+As you may notice, the interface makes use of an annotation to identify the target method and to modify its original signature, so that the output will be delivered inside an output channel. The above example becomes:
 
 ```java
 final Object o = new Object();
-final ToString toString = JRoutine.on(instance(o)).buildProxy(ToString.class);
-toString.toString()
+final ToString toString = JRoutine.on(InvocationTarget.instance(o)).buildProxy(ToString.class);
+toString.asyncToString()
         .passTo(new TemplateOutputConsumer<String>() {
 
             @Override
@@ -300,6 +301,34 @@ toString.toString()
             }
         });
 ```
+
+In a dual way, it is possible to asynchronously pass parameters the the proxied method, like, for instance:
+
+```java
+public interface Add<E> {
+
+    @Output
+    OutputChannel<Boolean> add(@Input(Object.class) OutputChannel<E> e);
+}
+```
+
+```java
+final String s = "hello";
+final ToString toString = JRoutine.on(InvocationTarget.instance(s)).buildProxy(ToString.class);
+final ArrayList<String> l = new ArrayList<>();
+final Add<String> addString = JRoutine.on(InvocationTarget.instance(l)).buildProxy(new ClassToken<Add<String>>() {});
+addString.add(toString.asyncToString())
+         .passTo(new TemplateOutputConsumer<Boolean>() {
+
+             @Override
+             public void onOutput(final Boolean output) {
+
+                 System.out.println(output ? "ADDED!" : "LIST FULL!");
+             }
+         });
+```
+
+Note the use of a [ClassToken][javadoc classtoken] to work around type erasure.
 
 Please refer to the [annotation package][annotation package] for a list of available annotations and their specific use.
 
@@ -313,3 +342,4 @@ Please refer to the [annotation package][annotation package] for a list of avail
 [channels]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/core/Channels.html
 [byte channel]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/core/ByteChannel.html
 [annotation package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/annotation/package-summary.html
+[javadoc classtoken]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/util/ClassToken.html
