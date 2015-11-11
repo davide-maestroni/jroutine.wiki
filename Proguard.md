@@ -37,6 +37,18 @@ For example, the rule to keep the Android specific annotation will just employ a
 }
 ```
 
+#####Logging code
+
+A more advanced use of Proguard allows to strip away logging code. In fact, setting an higher log level does not completely avoid the execution of pieces of code related to log messages. By a proper use of Proguard rules it is possible to generate byte code in which specific logging methods are not present at all. For example, it is possible to strip away debug level messages from the compiled artifact by adding the following rule:
+
+```
+-assumenosideeffects class com.github.dm.jrt.log.Logger {
+    public void dbg(...);
+}
+```
+
+Be however aware that, since the code will be not present in the released version, dynamically setting the debug log level at run time will have no effect.
+
 [javadoc invocations]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/invocation/Invocations.html
 [javadoc classtoken]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/util/ClassToken.html
 [javadoc objectroutinebuilder]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/builder/ObjectRoutineBuilder.html
