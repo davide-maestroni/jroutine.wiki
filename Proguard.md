@@ -37,6 +37,15 @@ For example, the rule to keep the Android specific annotation will just employ a
 }
 ```
 
+#####Warnings
+
+It might happen that Proguard starts warning about missing classes under the _javax_ package. It is actually safe to ignore such warnings with the following rules, since such dependencies are only part of the annotation processor classes which are never needed at run time:
+
+```
+-dontwarn javax.**
+-dontwarn com.github.dm.jrt.processor.**
+```
+
 #####Logging code
 
 A more advanced use of Proguard allows to strip away logging code. In fact, setting an higher log level does not completely avoid the execution of pieces of code related to log messages. By a proper use of Proguard rules it is possible to generate byte code in which specific logging methods are not present at all. For example, it is possible to strip away debug level messages from the compiled artifact by adding the following rule:
