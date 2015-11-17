@@ -71,4 +71,4 @@ Be however aware that, since the code will be not present in the released versio
 [javadoc invocations]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/invocation/Invocations.html
 [javadoc classtoken]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/util/ClassToken.html
 [javadoc objectroutinebuilder]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/builder/ObjectRoutineBuilder.html
-[javadoc jroutineproxy]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/proxy/core/JRoutineProxy.html
+[javadoc jroutineproxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy/com/github/dm/jrt/proxy/core/JRoutineProxy.html
