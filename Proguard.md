@@ -25,8 +25,6 @@ Also, in case annotations are needed at run-time (for instance, when an object i
 
 Besides, be aware that, if the proxied class is accessed only through reflection, specific Proguard rules will need to be added to ensure the implementation is not stripped during the shrinking phase.
 
-No rule is required by the proxy module, since the generated classes do not make use of reflection.
-
 All the above rules apply to the core library module, but similar considerations can be made also for the other platforms.
 For example, the rule to keep the Android specific annotation will just employ a different package:
 
@@ -36,6 +34,18 @@ For example, the rule to keep the Android specific annotation will just employ a
     @com.github.dm.jrt.android.annotation.* *;
 }
 ```
+
+#####Code generation
+
+When employing the code generating proxy modules, the constructor of generated classes might need to be kept by adding the following rule:
+
+```
+-keep public class * extends my.mirror.Interface {
+     public <init>(...);
+}
+```
+
+That is true when the proxy classes are instantiated trough the [JRoutineProxy][javadoc jroutineproxy] utility class. Note, however, that, if the generated builders are directly imported in the calling code, no specific rule is required.
 
 #####Warnings
 
@@ -61,3 +71,4 @@ Be however aware that, since the code will be not present in the released versio
 [javadoc invocations]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/invocation/Invocations.html
 [javadoc classtoken]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/util/ClassToken.html
 [javadoc objectroutinebuilder]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/builder/ObjectRoutineBuilder.html
+[javadoc jroutineproxy]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/proxy/core/JRoutineProxy.html
