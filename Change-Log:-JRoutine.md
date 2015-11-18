@@ -1,7 +1,9 @@
 ####5.7.0
 
-* Fixed ByteChannel issue
+* Added ByteChannel streams readAll() and writeAll() functionalities
+* Re-factory of Channels utility class
 * Documentation review
+* Fixed ByteChannel issue
 
 ####5.6.0
 
