@@ -1,6 +1,8 @@
 ####5.7.0
 
 * Renamed compatibility Android classes to avoid clashing
+* Added ByteChannel streams readAll() and writeAll() functionalities
+* Re-factory of Channels utility class
 * Documentation review
 
 ####5.6.0
