@@ -1,3 +1,7 @@
+####5.7.0
+
+* Documentation review
+
 ####5.6.0
 
 * Added LogLevel annotation
