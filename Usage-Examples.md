@@ -290,7 +290,7 @@ As you may notice, the interface makes use of annotations to identify the target
 
 ```java
 final Object o = new Object();
-final ToString toString = JRoutine.on(InvocationTarget.instance(o)).buildProxy(ToString.class);
+final ToString toString = JRoutine.on(instance(o)).buildProxy(ToString.class);
 toString.asyncToString()
         .passTo(new TemplateOutputConsumer<String>() {
 
@@ -314,9 +314,9 @@ public interface Add<E> {
 
 ```java
 final String s = "hello";
-final ToString toString = JRoutine.on(InvocationTarget.instance(s)).buildProxy(ToString.class);
+final ToString toString = JRoutine.on(instance(s)).buildProxy(ToString.class);
 final ArrayList<String> l = new ArrayList<>();
-final Add<String> addString = JRoutine.on(InvocationTarget.instance(l)).buildProxy(new ClassToken<Add<String>>() {});
+final Add<String> addString = JRoutine.on(instance(l)).buildProxy(new ClassToken<Add<String>>() {});
 addString.add(toString.asyncToString())
          .passTo(new TemplateOutputConsumer<Boolean>() {
 
