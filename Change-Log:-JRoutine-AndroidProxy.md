@@ -1,3 +1,7 @@
+####5.8.0
+
+* Updated dependency
+
 ####5.7.0
 
 * Renamed compatibility Android classes to avoid clashing
