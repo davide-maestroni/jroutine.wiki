@@ -1,3 +1,8 @@
+####5.8.0
+
+* Added dynamic selection of output channel in Channels utility class
+* Documentation review
+
 ####5.7.0
 
 * Added ByteChannel streams readAll() and writeAll() functionalities
