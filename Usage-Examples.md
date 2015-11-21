@@ -332,6 +332,69 @@ Note the use of a [ClassToken][javadoc classtoken] to work around type erasure.
 
 Please refer to the [annotation package][annotation package] for a list of available annotations and their specific use.
 
+#####6. Code generation
+
+The last way to create routine objects involve code generation through annotation pre-processing.
+
+It is sufficient to include the 'proxy' artifact as a dependency to activate automatic code generation at compile time. The generated classes will allow the proxying of an existing object, as in the previous example, but without the need to rely on reflection.
+
+The above example can be rewritten as:
+
+```java
+@Proxy(Object.class)
+public interface ToString {
+
+    @Output
+    @Alias("toString")
+    OutputChannel<String> asyncToString();
+}
+
+@Proxy(List.class)
+public interface Add<E> {
+
+    @Output
+    OutputChannel<Boolean> add(@Input(Object.class) OutputChannel<E> e);
+}
+```
+
+```java
+final String s = "hello";
+final ToString toString = JRoutineProxy.on(instance(s)).buildProxy(ToString.class);
+final ArrayList<String> l = new ArrayList<>();
+final Add<String> addString = JRoutineProxy.on(instance(l)).buildProxy(new ClassToken<Add<String>>() {});
+addString.add(toString.asyncToString())
+         .passTo(new TemplateOutputConsumer<Boolean>() {
+
+             @Override
+             public void onOutput(final Boolean output) {
+
+                 System.out.println(output ? "ADDED!" : "LIST FULL!");
+             }
+         });
+```
+
+Note the use of the [Proxy][javadoc proxy] annotation to indicate the target class. Note also how it is possible to generate code wrapping both classes and interfaces.
+
+Still, in the example, the JRoutine proxy builder employs reflection to instantiate the generated class. It is actually possible to completely avoid reflection by directly referring to the generated class objects:
+
+```java
+final String s = "hello";
+final ToString toString = Proxy_ToString.on(instance(s)).buildProxy();
+final ArrayList<String> l = new ArrayList<>();
+final Add<String> addString = Proxy_Add.on(instance(l)).buildProxy();
+addString.add(toString.asyncToString())
+         .passTo(new TemplateOutputConsumer<Boolean>() {
+
+             @Override
+             public void onOutput(final Boolean output) {
+
+                 System.out.println(output ? "ADDED!" : "LIST FULL!");
+             }
+         });
+```
+
+Note how the builder already knows the proxy interface to generate. Note also that the generated builder class name and package may vary depending on the proxy interface declaration.
+
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
 [overview proxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy/overview-summary.html#overview_description
@@ -343,3 +406,4 @@ Please refer to the [annotation package][annotation package] for a list of avail
 [byte channel]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/core/ByteChannel.html
 [annotation package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/annotation/package-summary.html
 [javadoc classtoken]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/util/ClassToken.html
+[javadoc proxy]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/proxy/annotation/Proxy.html
