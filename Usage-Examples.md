@@ -406,4 +406,4 @@ Note how the builder already knows the proxy interface to generate. Note also th
 [byte channel]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/core/ByteChannel.html
 [annotation package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/annotation/package-summary.html
 [javadoc classtoken]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/util/ClassToken.html
-[javadoc proxy]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/proxy/annotation/Proxy.html
+[javadoc proxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy/com/github/dm/jrt/proxy/annotation/Proxy.html
