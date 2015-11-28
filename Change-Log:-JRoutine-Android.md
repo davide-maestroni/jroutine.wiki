@@ -1,3 +1,10 @@
+####5.9.0
+
+* Fixed DelegatingInvocation implementation
+* Added eventuallyAbort(Throwable) method to OutputChannel interface
+* Channels utility class re-factory and clean-up
+* Fixed cyclic dependencies
+
 ####5.8.0
 
 * Added dynamic selection of output channel in Channels utility class
