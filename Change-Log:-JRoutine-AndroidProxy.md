@@ -1,3 +1,7 @@
+####5.9.0
+
+* Updated dependency
+
 ####5.8.0
 
 * Updated dependency
