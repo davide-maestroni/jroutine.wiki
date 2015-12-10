@@ -1,3 +1,5 @@
+###Overview
+ 
 The module overview pages ([JRoutine][overview], [JRoutine-Proxy][overview proxy] and [JRoutine-Android][overview android]) already contain good examples on how to use the library classes in order to achieve asynchronous processing. 
 
 Moreover, the project contains an additional [sample][sample] module showing how it is possible to build a file downloader by just implementing 3 classes.
@@ -395,6 +397,35 @@ addString.add(toString.asyncToString())
 
 Note how the builder already knows the proxy interface to generate. Note also that the generated builder class name and package may vary depending on the proxy interface declaration.
 
+###JRoutine and Retrofit
+
+A good example on how the JRoutine library can be easily integrated with other libraries is the use of [Retrofit][retrofit] made asynchronous via routine proxies.
+
+Let's define, for instance, a client interface to get the GitHub repositories of a specific user:
+
+```java
+public interface GitHubService {
+
+    @GET("/users/{user}/repos")
+    List<Repo> listRepos(@Path("user") String user);
+}
+```
+
+Now, in order to create a proxy instance, we can define the proxy interface as:
+
+```java
+@Proxy(GitHubService.class)
+public interface GitHubProxy {
+
+    @Output
+    OutputChannel<List<Repo>> listRepos(String user);
+
+    @Alias("listRepos")
+    @Output(OutputMode.ELEMENT)
+    OutputChannel<Repo> streamRepos(String user);
+}
+```
+
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
 [overview proxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy/overview-summary.html#overview_description
@@ -407,3 +438,4 @@ Note how the builder already knows the proxy interface to generate. Note also th
 [annotation package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/annotation/package-summary.html
 [javadoc classtoken]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/util/ClassToken.html
 [javadoc proxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy/com/github/dm/jrt/proxy/annotation/Proxy.html
+[retrofit]:https://github.com/square/retrofit
