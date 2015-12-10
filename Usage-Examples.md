@@ -22,12 +22,12 @@ private static class Sqrt implements Invocation<Double, Double> {
 
     }
 
-    public void onInput(final Double aDouble, @Nonnull final ResultChannel<Double> result) {
+    public void onInput(final Double aDouble, @NotNull final ResultChannel<Double> result) {
 
         result.pass(Math.sqrt(aDouble));
     }
 
-    public void onResult(@Nonnull final ResultChannel<Double> result) {
+    public void onResult(@NotNull final ResultChannel<Double> result) {
 
     }
 
@@ -42,7 +42,7 @@ Note that most of the methods have an empty implementation since, in such a simp
 ```java
 private static class Sqrt extends TemplateInvocation<Double, Double> {
 
-    public void onInput(final Double aDouble, @Nonnull final ResultChannel<Double> result) {
+    public void onInput(final Double aDouble, @NotNull final ResultChannel<Double> result) {
 
         result.pass(Math.sqrt(aDouble));
     }
@@ -65,7 +65,7 @@ The built routine is based on a factory employing reflection to instantiate the 
 ```java
 public static class SqrtFactory extends InvocationFactory<Double, Double> {
 
-    @Nonnull
+    @NotNull
     public Invocation<Double, Double> newInvocation() {
 
         return new Sqrt();
@@ -85,7 +85,7 @@ The implemented factory will provide a new invocation instance each time it is r
 ```java
 private static class Sqrt extends FilterInvocation<Double, Double> {
 
-    public void onInput(final Double aDouble, @Nonnull final ResultChannel<Double> result) {
+    public void onInput(final Double aDouble, @NotNull final ResultChannel<Double> result) {
 
         result.pass(Math.sqrt(aDouble));
     }
@@ -125,12 +125,12 @@ private static class Sum extends TemplateInvocation<Double, Double> {
         mSum = 0;
     }
 
-    public void onInput(final Double aDouble, @Nonnull final ResultChannel<Double> result) {
+    public void onInput(final Double aDouble, @NotNull final ResultChannel<Double> result) {
 
         mSum += aDouble;
     }
 
-    public void onResult(@Nonnull final ResultChannel<Double> result) {
+    public void onResult(@NotNull final ResultChannel<Double> result) {
 
         result.pass(mSum);
     }
