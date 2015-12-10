@@ -4,7 +4,7 @@ The module overview pages ([JRoutine][overview], [JRoutine-Proxy][overview proxy
 
 Moreover, the project contains an additional [sample][sample] module showing how it is possible to build a file downloader by just implementing 3 classes.
 
-#####1. Invocations
+####1. Invocations
 
 The simplest way to build a routine is by implementing an invocation performing the needed processing.
 Let's say, for example, that we want to compute the square root of a number. The invocation implementation will look like this:
@@ -105,7 +105,7 @@ That is the most efficient way to build our routine, since no reflection is invo
 
 Have a look at the [invocation package][invocation package] for a complete list of the provided implementations.
 
-#####2. Invocation modes
+####2. Invocation modes
 
 There are three possible ways of invoking a routine, namely: synchronous, asynchronous and parallel.
 
@@ -157,7 +157,7 @@ sqrt.parallelCall(doubles).passTo(sum.syncInvoke());
 
 Note that the sum routine is invoked in synchronous mode, that is, the processing happens in the calling thread which, in our case, is one of those employed by the parallel invocations. That means that, for each input, the root square is computed and then added to the total sum in the same thread. Invoking the sum routine in asynchronous mode would have cause the sum operation to happen asynchronously in a different thread.
 
-#####3. Channels
+####3. Channels
 
 In order to leverage the flexibility of the JRoutine library, it is important to fully understand the channel objects. A channel is essentially a queue of data used to communicate with the routine invocation. Invoking a routine creates an input channel through which it is possible to pass input data to that specific invocation. Closing the input channel results in the creation of the output one, through which it is possible to read the outputs coming from the invocation processing.
 
@@ -227,7 +227,7 @@ new Thread() {
 
 The [Channels][channels] and [ByteChannel][byte channel] utility classes provide several methods to enable more advanced uses of the basic channel implementations.
 
-#####4. Configuration
+####4. Configuration
 
 Every implementation of a routine builder supports one or more configurations. The base builder can be configured by calling the _invocations()_ method. One of the most important option is the runner instance to be used by the routine. 
 
@@ -257,7 +257,7 @@ sqrt.parallelCall(doubles)
 
 Have a look at the [builder package][builder package] for a list of configuration classes, and at the [runner package][runner package] for utility classes and runner implementations.
 
-#####5. Proxy routines
+####5. Proxy routines
 
 Implementing an invocation class is not the only way to achieve background processing. The library provides a few ways to invoke methods of existing objects asynchronously, by wrapping them into dedicated routines.
 
@@ -334,7 +334,7 @@ Note the use of a [ClassToken][javadoc classtoken] to work around type erasure.
 
 Please refer to the [annotation package][annotation package] for a list of available annotations and their specific use.
 
-#####6. Code generation
+####6. Code generation
 
 The last way to create routine objects involve code generation through annotation pre-processing.
 
@@ -399,7 +399,7 @@ Note how the builder already knows the proxy interface to generate. Note also th
 
 ###JRoutine and Retrofit
 
-A good example on how the JRoutine library can be easily integrated with other libraries is the use of [Retrofit][retrofit] made asynchronous via routine proxies.
+A good example on how the JRoutine library can be easily integrated with other libraries is the use of [Retrofit][retrofit] made asynchronous via proxy routines.
 
 Let's define, for instance, a client interface to get the GitHub repositories of a specific user:
 
@@ -411,7 +411,7 @@ public interface GitHubService {
 }
 ```
 
-Now, in order to create a proxy instance, we can define the proxy interface as:
+Now, in order to create a proxy instance, we can define the interface as:
 
 ```java
 @Proxy(GitHubService.class)
