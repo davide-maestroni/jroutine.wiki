@@ -39,7 +39,7 @@ private static class Sqrt implements Invocation<Double, Double> {
 }
 ```
 
-Note that most of the methods have an empty implementation since, in such a simple case, we don't need to retain a state during the invocation lifecycle. So, the code can be greatly simplified by extending a template instance instead:
+Note that most of the methods have an empty implementation since, in such a simple case, we don't need to retain a state during the invocation lifecycle. So, the code can be greatly simplified by extending a template class instead:
 
 ```java
 private static class Sqrt extends TemplateInvocation<Double, Double> {
@@ -82,7 +82,7 @@ final Routine<Double, Double> routine = JRoutine.on(new SqrtFactory()).buildRout
 routine.asyncCall(81d);
 ```
 
-The implemented factory will provide a new invocation instance each time it is required. Though, in our case, since the invocation does not retain any internal state and just transforms each input in an output, it would not really be necessary to employ different instances. In case your specific invocation implementation is stateless and produce 0 or more results for each output, consider extending a filter invocation class:
+The implemented factory will provide a new invocation instance each time it is required. Though, in our case, since the invocation does not retain any internal state and just transforms each input in an output, it would not really be necessary to employ different instances. In case your specific invocation implementation is stateless and produce 0 or more results for each input, consider extending a filter invocation class:
 
 ```java
 private static class Sqrt extends FilterInvocation<Double, Double> {
@@ -111,9 +111,9 @@ There are three possible ways of invoking a routine, namely: synchronous, asynch
 
 The synchronous mode does not involve any background thread. All the processing related to the routine invocation is executed in the calling one. Note, however, that the invocation might not complete immediately. In fact, the extreme flexibility of the architecture allows other routines to be invoked, with different modes, from within an invocation. Still, the synchronous mode is useful during concatenation of routine invocations and for testing.
 
-The asynchronous mode is the common way to invoke a routine. The processing will happen in dedicated threads, based on the specific Runner implementation (more on that below). All the inputs coming from the same input channel will be passed to the same invocation instance.
+The asynchronous mode is the common way to invoke a routine. The processing will happen in dedicated threads, based on the specific [Runner][runner] implementation (more on that below). All the inputs coming from the same input channel will be passed to the same invocation instance.
 
-Finally, the parallel mode provides an easy but powerful way to leverage multi-core machines. Each input is passed, in parallel, to a different invocation instance, and the results are then collected. The processing order is not guaranteed, since each operation might happen in a different thread. The number of concurrent threads employed will depend on the specific routine configuration.
+Finally, the parallel mode provides an easy but powerful way to leverage multi-core machines. Each input is passed, in parallel, to a different invocation instance, and the results are then collected. The processing order is not guaranteed, since each operation might happen in a different thread. The number of concurrent threads employed will depend on the specific runner and routine configuration.
 
 For example, if we want to sum the square root of a sequence of number, we first define a sum invocation:
 
@@ -190,7 +190,7 @@ sqrt.parallelCall(doubles)
     });
 ```
 
-Note that, by employing a custom implementation of an output consumer, we don't need to explicitly wait on the calling thread, but it will be the output channel itself to notify the consumer of incoming data.
+Note that, by employing a custom implementation of an output consumer, we don't need to explicitly wait on the calling thread, but it will be the output channel itself to notify the consumer of outcoming data.
 
 A special channel, not linked to any invocation, can be created to handle the cases in which inputs and outputs need to be decoupled. An I/O channel is both an input and an output channel, and, on the contrary of the invocation input channel, it must be explicitly closed.
 
@@ -433,6 +433,7 @@ public interface GitHubProxy {
 [invocation package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/invocation/package-summary.html
 [builder package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/builder/package-summary.html
 [runner package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/runner/package-summary.html
+[runner]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/runner/Runner.html
 [channels]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/core/Channels.html
 [byte channel]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/core/ByteChannel.html
 [annotation package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/annotation/package-summary.html
