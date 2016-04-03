@@ -304,7 +304,7 @@ toString.asyncToString()
         });
 ```
 
-In a dual way, it is possible to asynchronously pass parameters the the proxied method, like, for instance:
+In a dual way, it is possible to asynchronously pass parameters to the proxied method, like, for instance:
 
 ```java
 public interface Add<E> {
@@ -336,9 +336,9 @@ Please refer to the [annotation package][annotation package] for a list of avail
 
 ####6. Code generation
 
-The last way to create routine objects involve code generation through annotation pre-processing.
+The last way to create routine objects involves code generation through annotation pre-processing.
 
-It is sufficient to include the 'proxy' artifact as a dependency to activate automatic code generation at compile time. The generated classes will allow the proxying of an existing object, as in the previous example, but without the need to rely on reflection.
+It is sufficient to include the 'jroutine-proxy' artifact as a dependency to activate automatic code generation at compile time. The generated classes will allow the proxying of an existing object, as in the previous examples, but without the need to rely on reflection.
 
 The above example can be rewritten as:
 
