@@ -40,7 +40,6 @@ Note that most of the methods have an empty implementation since, in such a simp
 private static class Sqrt extends TemplateInvocation<Double, Double> {
 
     public void onInput(final Double aDouble, @NotNull final ResultChannel<Double> result) {
-
         result.pass(Math.sqrt(aDouble));
     }
 }
@@ -51,8 +50,8 @@ A template implementation is available in the library for most of the declared i
 Now we are ready to build and call a routine:
 
 ```java
-final Routine<Double, Double> routine = JRoutine.on(Invocations.factoryOf(Sqrt.class)).buildRoutine();
-routine.asyncCall(81d);
+final Routine<Double, Double> routine = JRoutine.with(Invocations.factoryOf(Sqrt.class)).buildRoutine();
+routine.call(81d);
 ```
 
 Note that the very same routine instance can be called several times with different inputs, thus avoiding the need to recreate it.
@@ -64,7 +63,6 @@ public static class SqrtFactory extends InvocationFactory<Double, Double> {
 
     @NotNull
     public Invocation<Double, Double> newInvocation() {
-
         return new Sqrt();
     }
 }
@@ -73,27 +71,26 @@ public static class SqrtFactory extends InvocationFactory<Double, Double> {
 Then, the routine can be built like this:
 
 ```java
-final Routine<Double, Double> routine = JRoutine.on(new SqrtFactory()).buildRoutine();
-routine.asyncCall(81d);
+final Routine<Double, Double> routine = JRoutine.with(new SqrtFactory()).buildRoutine();
+routine.call(81d);
 ```
 
-The implemented factory will provide a new invocation instance each time it is required. Though, in our case, since the invocation does not retain any internal state and just transforms each input in an output, it would not really be necessary to employ different instances. In case your specific invocation implementation is stateless and produce 0 or more results for each input, consider extending a filter invocation class:
+The implemented factory will provide a new invocation instance each time it is required. Though, in our case, since the invocation does not retain any internal state and just transforms each input in an output, it would not really be necessary to employ different instances. In case your specific invocation implementation is stateless and produce 0 or more results for each input, consider extending a mapping invocation class:
 
 ```java
-private static class Sqrt extends FilterInvocation<Double, Double> {
+private static class Sqrt extends MappingInvocation<Double, Double> {
 
     public void onInput(final Double aDouble, @NotNull final ResultChannel<Double> result) {
-
         result.pass(Math.sqrt(aDouble));
     }
 }
 ```
 
-A filter invocation is also a factory, so the routine can be built like this:
+A mapping invocation is also a factory, so the routine can be built like this:
 
 ```java
-final Routine<Double, Double> routine = JRoutine.on(new Sqrt()).buildRoutine();
-routine.asyncCall(81d);
+final Routine<Double, Double> routine = JRoutine.with(new Sqrt()).buildRoutine();
+routine.call(81d);
 ```
 
 That is the most efficient way to build our routine, since no reflection is involved and just one instance of the square root invocation will be employed.
@@ -102,13 +99,11 @@ Have a look at the [invocation package][invocation package] for a complete list 
 
 ####2. Invocation modes
 
-There are three possible ways of invoking a routine, namely: synchronous, asynchronous and parallel.
-
-The synchronous mode does not involve any background thread. All the processing related to the routine invocation is executed in the calling one. Note, however, that the invocation might not complete immediately. In fact, the extreme flexibility of the architecture allows other routines to be invoked, with different modes, from within an invocation. Still, the synchronous mode is useful during concatenation of routine invocations and for testing.
+There are two possible ways of invoking a routine, namely asynchronous and parallel.
 
 The asynchronous mode is the common way to invoke a routine. The processing will happen in dedicated threads, based on the specific [Runner][runner] implementation (more on that below). All the inputs coming from the same input channel will be passed to the same invocation instance.
 
-Finally, the parallel mode provides an easy but powerful way to leverage multi-core machines. Each input is passed, in parallel, to a different invocation instance, and the results are then collected. The processing order is not guaranteed, since each operation might happen in a different thread. The number of concurrent threads employed will depend on the specific runner and routine configuration.
+The parallel mode provides an easy but powerful way to leverage multi-core machines. Each input is passed, in parallel, to a different invocation instance, and the results are then collected. The processing order is not guaranteed (unless specifically supported by the routine configuration), since each operation might happen in a different thread. The number of concurrent threads employed will depend on the specific runner and routine configuration.
 
 For example, if we want to sum the square root of a sequence of number, we first define a sum invocation:
 
@@ -117,19 +112,16 @@ private static class Sum extends TemplateInvocation<Double, Double> {
 
     private double mSum;
 
-    public void onInitialize() {
-
-        mSum = 0;
+    public void onComplete(@NotNull final ResultChannel<Double> result) {
+        result.pass(mSum);
     }
 
     public void onInput(final Double aDouble, @NotNull final ResultChannel<Double> result) {
-
         mSum += aDouble;
     }
 
-    public void onResult(@NotNull final ResultChannel<Double> result) {
-
-        result.pass(mSum);
+    public void onRestart() {
+        mSum = 0;
     }
 }
 ```
@@ -137,72 +129,90 @@ private static class Sum extends TemplateInvocation<Double, Double> {
 In such case the final result does not depend on the processing order, so we create and call the routines like this:
 
 ```java
-final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
-final Routine<Double, Double> sum = JRoutine.on(Invocations.factoryOf(Sum.class)).buildRoutine();
-sum.syncCall(sqrt.parallelCall(doubles));
+final Routine<Double, Double> sqrt = JRoutine.with(new Sqrt()).buildRoutine();
+final Routine<Double, Double> sum = JRoutine.with(Invocations.factoryOf(Sum.class))
+                                            .applyInvocationConfiguration()
+                                            .withRunner(Runners.syncRunner())
+                                            .configured()
+                                            .buildRoutine();
+sum.call(sqrt.callParallel(doubles));
 ```
 
 Or, in an equivalent way:
 
 ```java
-final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
-final Routine<Double, Double> sum = JRoutine.on(Invocations.factoryOf(Sum.class)).buildRoutine();
-sqrt.parallelCall(doubles).passTo(sum.syncInvoke());
+final Routine<Double, Double> sqrt = JRoutine.with(new Sqrt()).buildRoutine();
+final Routine<Double, Double> sum = JRoutine.with(Invocations.factoryOf(Sum.class))
+                                            .applyInvocationConfiguration()
+                                            .withRunner(Runners.syncRunner())
+                                            .configured()
+                                            .buildRoutine();
+sqrt.callParallel(doubles).bind(sum.call());
 ```
 
-Note that the sum routine is invoked in synchronous mode, that is, the processing happens in the calling thread which, in our case, is one of those employed by the parallel invocations. That means that, for each input, the root square is computed and then added to the total sum in the same thread. Invoking the sum routine in asynchronous mode would have cause the sum operation to happen asynchronously in a different thread.
+Note that the sum routine is invoked employing a synchronous runner, that is, the processing happens in the calling thread which, in our case, is one of those employed by the parallel invocations. That means that, for each input, the root square is computed and then added to the total sum in the same thread.
 
 ####3. Channels
 
-In order to leverage the flexibility of the JRoutine library, it is important to fully understand the channel objects. A channel is essentially a queue of data used to communicate with the routine invocation. Invoking a routine creates an input channel through which it is possible to pass input data to that specific invocation. Closing the input channel results in the creation of the output one, through which it is possible to read the outputs coming from the invocation processing.
+In order to leverage the flexibility of the JRoutine library, it is important to fully understand the channel class. A channel is essentially a queue of data used to communicate with the routine invocation. Invoking a routine creates a channel through which it is possible to pass input data to that specific invocation, and to read the outputs coming from the invocation processing.
 
-It is possible to concatenate invocations by passing the output channel of the first to the input channel of the second one (like in the above example). Though, it is also possible to invoke a routine from within an invocation and pass the outputs to the result channel. Finally, it is possible to pass more output channels to an input one. Nevertheless, an output channel can be bound to only one consumer, be it an input channel or a custom output consumer.
+It is possible to concatenate invocations by passing the channel of the first as an input to channel of the second one (like in the above example). Though, it is also possible to invoke a routine from within an invocation and pass the outputs to the result channel. Finally, it is possible to pass more channels to an input one. Nevertheless, a channel can always be bound to only one consumer, be it an another channel or a channel consumer.
 
 For instance, we can print the result of the previous example like this:
 
 ```java
-final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
-final Routine<Double, Double> sum = JRoutine.on(Invocations.factoryOf(Sum.class)).buildRoutine();
-final double result = sqrt.parallelCall(doubles).passTo(sum.syncInvoke()).result().afterMax(seconds(1)).next();
+final Routine<Double, Double> sqrt = JRoutine.with(new Sqrt()).buildRoutine();
+final Routine<Double, Double> sum = JRoutine.with(Invocations.factoryOf(Sum.class))
+                                            .applyInvocationConfiguration()
+                                            .withRunner(Runners.syncRunner())
+                                            .configured()
+                                            .buildRoutine();
+final double result = sqrt.callParallel(doubles).bind(sum.call()).close().after(seconds(1)).next();
 System.out.println("SUM = " + result);
 ```
 
-Where the method _afterMax()_ tells the output channel to block for at maximum the specified time while waiting for results, and _next()_ reads the first available result. Or, more efficiently, we can bind an output consumer:
+Where the _after()_ method tells the channel to block for at maximum the specified time while waiting for results, and _next()_ reads the first available result. Or, more efficiently, we can bind a channel consumer:
 
 ```java
-final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
-final Routine<Double, Double> sum = JRoutine.on(Invocations.factoryOf(Sum.class)).buildRoutine();
-sqrt.parallelCall(doubles)
-    .passTo(sum.syncInvoke())
-    .result()
-    .passTo(new TemplateOutputConsumer<Double>() {
+final Routine<Double, Double> sqrt = JRoutine.with(new Sqrt()).buildRoutine();
+final Routine<Double, Double> sum = JRoutine.with(Invocations.factoryOf(Sum.class))
+                                            .applyInvocationConfiguration()
+                                            .withRunner(Runners.syncRunner())
+                                            .configured()
+                                            .buildRoutine();
+sqrt.callParallel(doubles)
+    .bind(sum.call())
+    .close()
+    .bind(new TemplateChannelConsumer<Double>() {
 
         @Override
         public void onOutput(final Double output) {
-
             System.out.println("SUM = " + output);
         }
     });
 ```
 
-Note that, by employing a custom implementation of an output consumer, we don't need to explicitly wait on the calling thread, but it will be the output channel itself to notify the consumer of outcoming data.
+Note that, by employing a custom implementation of a channel consumer, we don't need to explicitly wait on the calling thread, but it will be the channel itself to notify the consumer of outcoming data.
 
-A special channel, not linked to any invocation, can be created to handle the cases in which inputs and outputs need to be decoupled. An I/O channel is both an input and an output channel, and, on the contrary of the invocation input channel, it must be explicitly closed.
+A special channel, not linked to any invocation, can be created to handle the cases in which inputs and outputs need to be decoupled.
 
-For instance, if the inputs come from a different thread, the previous example can become:
+For instance, if the inputs come from a different thread, the previous example will become:
 
 ```java
-final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt()).buildRoutine();
-final Routine<Double, Double> sum = JRoutine.on(Invocations.factoryOf(Sum.class)).buildRoutine();
-final IOChannel<Double, Double> channel = JRoutine.io().buildChannel();
-sqrt.parallelCall(channel)
-    .passTo(sum.syncInvoke())
-    .result()
-    .passTo(new TemplateOutputConsumer<Double>() {
+final Routine<Double, Double> sqrt = JRoutine.with(new Sqrt()).buildRoutine();
+final Routine<Double, Double> sum = JRoutine.with(Invocations.factoryOf(Sum.class))
+                                            .applyInvocationConfiguration()
+                                            .withRunner(Runners.syncRunner())
+                                            .configured()
+                                            .buildRoutine();
+final Channel<Double, Double> channel = JRoutine.io().buildChannel();
+sqrt.callParallel(channel)
+    .bind(sum.call())
+    .close()
+    .bind(new TemplateChannelConsumer<Double>() {
 
         @Override
         public void onOutput(final Double output) {
-
             System.out.println("SUM = " + output);
         }
     });
@@ -224,27 +234,30 @@ The [Channels][channels] and [ByteChannel][byte channel] utility classes provide
 
 ####4. Configuration
 
-Every implementation of a routine builder supports one or more configurations. The base builder can be configured by calling the _invocations()_ method. One of the most important option is the runner instance to be used by the routine. 
+Every implementation of a routine builder supports one or more configurations. The base builder can be configured by calling the _apply(InvocationConfiguration)_ or _applyInvocationConfiguration()_ methods. One of the most important option is the runner instance to be used by the routine. 
 
 The runner is the object responsible for the execution of the routine invocations in one or more background threads. By default, every routine shares the same runner.
 
 It is possible to modify the example above so to make the processing happen in a dedicated thread pool:
 
 ```java
-final Routine<Double, Double> sqrt = JRoutine.on(new Sqrt())
-                                             .invocations()
+final Routine<Double, Double> sqrt = JRoutine.with(new Sqrt())
+                                             .applyInvocationConfiguration()
                                              .withRunner(Runners.poolRunner(4))
-                                             .set()
+                                             .configured()
                                              .buildRoutine();
-final Routine<Double, Double> sum = JRoutine.on(Invocations.factoryOf(Sum.class)).buildRoutine();
-sqrt.parallelCall(doubles)
-    .passTo(sum.syncInvoke())
-    .result()
-    .passTo(new TemplateOutputConsumer<Double>() {
+final Routine<Double, Double> sum = JRoutine.with(Invocations.factoryOf(Sum.class))
+                                            .applyInvocationConfiguration()
+                                            .withRunner(Runners.syncRunner())
+                                            .configured()
+                                            .buildRoutine();
+sqrt.callParallel(doubles)
+    .bind(sum.call())
+    .close()
+    .bind(new TemplateChannelConsumer<Double>() {
 
         @Override
         public void onOutput(final Double output) {
-
             System.out.println("SUM = " + output);
         }
     });
@@ -260,26 +273,25 @@ The simplest way is to employ reflection through the dedicated builder classes:
 
 ```java
 final Object o = new Object();
-final Routine<Void, String> toString = JRoutine.on(instance(o)).method("toString");
-toString.asyncCall()
-        .passTo(new TemplateOutputConsumer<String>() {
+final Routine<Void, String> toString = JRoutine.with(instance(o)).method("toString");
+toString.close()
+        .bind(new TemplateChannelConsumer<String>() {
 
             @Override
             public void onOutput(final String output) {
-
                 System.out.println(output);
             }
         });
 ```
 
-While, a more advanced use, involves the creation of a proxy object whose methods will mirror the target object ones. In order to employ such feature, first of all the proxy interface needs to be defined:
+While, a more advanced use involves the creation of a proxy object whose methods will mirror the target object ones. In order to employ such feature, first of all the proxy interface needs to be defined:
 
 ```java
 public interface ToString {
 
-    @Output
+    @AsyncOutput
     @Alias("toString")
-    OutputChannel<String> asyncToString();
+    Channel<?, String> asyncToString();
 }
 ```
 
@@ -287,13 +299,12 @@ As you may notice, the interface makes use of annotations to identify the target
 
 ```java
 final Object o = new Object();
-final ToString toString = JRoutine.on(instance(o)).buildProxy(ToString.class);
+final ToString toString = JRoutine.with(instance(o)).buildProxy(ToString.class);
 toString.asyncToString()
-        .passTo(new TemplateOutputConsumer<String>() {
+        .bind(new TemplateChannelConsumer<String>() {
 
             @Override
             public void onOutput(final String output) {
-
                 System.out.println(output);
             }
         });
@@ -304,22 +315,21 @@ In a dual way, it is possible to asynchronously pass parameters to the proxied m
 ```java
 public interface Add<E> {
 
-    @Output
-    OutputChannel<Boolean> add(@Input(Object.class) OutputChannel<E> e);
+    @AsyncOutput
+    Channel<?, Boolean> add(@AsyncInput(Object.class) Channel<?, E> e);
 }
 ```
 
 ```java
 final String s = "hello";
-final ToString toString = JRoutine.on(instance(s)).buildProxy(ToString.class);
+final ToString toString = JRoutine.with(instance(s)).buildProxy(ToString.class);
 final ArrayList<String> l = new ArrayList<>();
-final Add<String> addString = JRoutine.on(instance(l)).buildProxy(new ClassToken<Add<String>>() {});
+final Add<String> addString = JRoutine.with(instance(l)).buildProxy(new ClassToken<Add<String>>() {});
 addString.add(toString.asyncToString())
-         .passTo(new TemplateOutputConsumer<Boolean>() {
+         .bind(new TemplateChannelConsumer<Boolean>() {
 
              @Override
              public void onOutput(final Boolean output) {
-
                  System.out.println(output ? "ADDED!" : "LIST FULL!");
              }
          });
@@ -341,30 +351,29 @@ The above example can be rewritten as:
 @Proxy(Object.class)
 public interface ToString {
 
-    @Output
+    @AsyncOutput
     @Alias("toString")
-    OutputChannel<String> asyncToString();
+    Channel<?, String> asyncToString();
 }
 
 @Proxy(List.class)
 public interface Add<E> {
 
-    @Output
-    OutputChannel<Boolean> add(@Input(Object.class) OutputChannel<E> e);
+    @AsyncOutput
+    Channel<?, Boolean> add(@AsyncInput(Object.class) Channel<?, E> e);
 }
 ```
 
 ```java
 final String s = "hello";
-final ToString toString = JRoutineProxy.on(instance(s)).buildProxy(ToString.class);
+final ToString toString = JRoutineProxy.with(instance(s)).buildProxy(ToString.class);
 final ArrayList<String> l = new ArrayList<>();
-final Add<String> addString = JRoutineProxy.on(instance(l)).buildProxy(new ClassToken<Add<String>>() {});
+final Add<String> addString = JRoutineProxy.with(instance(l)).buildProxy(new ClassToken<Add<String>>() {});
 addString.add(toString.asyncToString())
-         .passTo(new TemplateOutputConsumer<Boolean>() {
+         .bind(new TemplateChannelConsumer<Boolean>() {
 
              @Override
              public void onOutput(final Boolean output) {
-
                  System.out.println(output ? "ADDED!" : "LIST FULL!");
              }
          });
@@ -376,15 +385,14 @@ Still, in the example, the JRoutine proxy builder employs reflection to instanti
 
 ```java
 final String s = "hello";
-final ToString toString = Proxy_ToString.on(instance(s)).buildProxy();
+final ToString toString = Proxy_ToString.with(instance(s)).buildProxy();
 final ArrayList<String> l = new ArrayList<>();
-final Add<String> addString = Proxy_Add.on(instance(l)).buildProxy();
+final Add<String> addString = Proxy_Add.with(instance(l)).buildProxy();
 addString.add(toString.asyncToString())
-         .passTo(new TemplateOutputConsumer<Boolean>() {
+         .bind(new TemplateChannelConsumer<Boolean>() {
 
              @Override
              public void onOutput(final Boolean output) {
-
                  System.out.println(output ? "ADDED!" : "LIST FULL!");
              }
          });
@@ -394,32 +402,7 @@ Note how the builder already knows the proxy interface to generate. Note also th
 
 ###JRoutine and Retrofit
 
-A good example on how the JRoutine library can be easily integrated with other libraries is the use of [Retrofit][retrofit] made asynchronous via proxy routines.
-
-Let's define, for instance, a client interface to get the GitHub repositories of a specific user:
-
-```java
-public interface GitHubService {
-
-    @GET("/users/{user}/repos")
-    List<Repo> listRepos(@Path("user") String user);
-}
-```
-
-Now, in order to create a proxy instance, we can define the interface as:
-
-```java
-@Proxy(GitHubService.class)
-public interface GitHubProxy {
-
-    @Output
-    OutputChannel<List<Repo>> listRepos(String user);
-
-    @Alias("listRepos")
-    @Output(OutputMode.ELEMENT)
-    OutputChannel<Repo> streamRepos(String user);
-}
-```
+A good example on how the JRoutine library can be easily integrated with other libraries is the use of [Retrofit][retrofit] made asynchronous via routines. The specialized 'jroutine-retrofit' module provides dedicated classes to achieve that.
 
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
