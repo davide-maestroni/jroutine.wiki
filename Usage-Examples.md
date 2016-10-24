@@ -16,24 +16,19 @@ private static class Sqrt implements Invocation<Double, Double> {
 
     }
 
-    public void onDestroy() {
-
-    }
-
-    public void onInitialize() {
+    public void onComplete(@NotNull final ResultChannel<Double> result) {
 
     }
 
     public void onInput(final Double aDouble, @NotNull final ResultChannel<Double> result) {
-
         result.pass(Math.sqrt(aDouble));
     }
 
-    public void onResult(@NotNull final ResultChannel<Double> result) {
+    public void onRecycle(final boolean isReused) {
 
     }
 
-    public void onTerminate() {
+    public void onRestart() {
 
     }
 }
