@@ -173,3 +173,5 @@ Since version 6 the project structure has been modified so to have a finer granu
 ####1.0.0
 
 * Initial release
+
+### JRoutine Proxy
