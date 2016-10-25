@@ -68,7 +68,7 @@ A more advanced use of Proguard allows to strip away logging code. In fact, sett
 
 Be however aware that, since the code will be not present in the output jar, dynamically setting the debug log level at run time will have no effect.
 
-[javadoc invocations]:http://davide-maestroni.github.io/jroutine/javadoc/6/lib/com/github/dm/jrt/core/invocation/InvocationFactory.html
-[javadoc classtoken]:http://davide-maestroni.github.io/jroutine/javadoc/6/lib/com/github/dm/jrt/core/util/ClassToken.html
+[javadoc invocations]:http://davide-maestroni.github.io/jroutine/javadoc/6/core/com/github/dm/jrt/core/invocation/InvocationFactory.html
+[javadoc classtoken]:http://davide-maestroni.github.io/jroutine/javadoc/6/core/com/github/dm/jrt/core/util/ClassToken.html
 [javadoc objectroutinebuilder]:http://davide-maestroni.github.io/jroutine/javadoc/6/object/com/github/dm/jrt/object/builder/ObjectRoutineBuilder.html
 [javadoc jroutineproxy]:http://davide-maestroni.github.io/jroutine/javadoc/6/proxy/com/github/dm/jrt/proxy/JRoutineProxy.html
