@@ -3,7 +3,7 @@ The Proguard rules to be added to the project may vary depending on which artifa
 In case reflection is used to instantiate invocation objects (typically through the use of a [Invocations.factoryOf()][javadoc invocations] method), a specific rule need to be added so to keep the class and its constructor:
 
 ```
--keep class * extends com.github.dm.jrt.invocation.Invocation {
+-keep class * extends com.github.dm.jrt.core.invocation.Invocation {
     <init>(...);
 }
 ```
@@ -19,7 +19,7 @@ Also, in case annotations are needed at run-time (for instance, when an object i
 ```
 -keepattributes RuntimeVisibleAnnotations
 -keepclassmembers class ** {
-    @com.github.dm.jrt.annotation.* *;
+    @com.github.dm.jrt.object.annotation.* *;
 }
 ```
 
@@ -31,7 +31,7 @@ For example, the rule to keep the Android specific annotations will just employ 
 ```
 -keepattributes RuntimeVisibleAnnotations
 -keepclassmembers class ** {
-    @com.github.dm.jrt.android.annotation.* *;
+    @com.github.dm.jrt.android.object.annotation.* *;
 }
 ```
 
@@ -61,14 +61,14 @@ It might happen to get Proguard warnings about missing classes under the _javax_
 A more advanced use of Proguard allows to strip away logging code. In fact, setting an higher log level does not completely avoid the execution of pieces of code related to log messages. By a proper use of Proguard rules it is possible to generate byte code in which specific logging methods are not present at all. For example, it is possible to strip away debug level messages from the compiled output by adding the following rule:
 
 ```
--assumenosideeffects class com.github.dm.jrt.log.Logger {
+-assumenosideeffects class com.github.dm.jrt.core.log.Logger {
     public void dbg(...);
 }
 ```
 
 Be however aware that, since the code will be not present in the output jar, dynamically setting the debug log level at run time will have no effect.
 
-[javadoc invocations]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/invocation/Invocations.html
-[javadoc classtoken]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/util/ClassToken.html
-[javadoc objectroutinebuilder]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/builder/ObjectRoutineBuilder.html
-[javadoc jroutineproxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy/com/github/dm/jrt/proxy/core/JRoutineProxy.html
+[javadoc invocations]:http://davide-maestroni.github.io/jroutine/javadoc/6/lib/com/github/dm/jrt/core/invocation/Invocations.html
+[javadoc classtoken]:http://davide-maestroni.github.io/jroutine/javadoc/6/lib/com/github/dm/jrt/core/util/ClassToken.html
+[javadoc objectroutinebuilder]:http://davide-maestroni.github.io/jroutine/javadoc/6/object/com/github/dm/jrt/object/builder/ObjectRoutineBuilder.html
+[javadoc jroutineproxy]:http://davide-maestroni.github.io/jroutine/javadoc/6/proxy/com/github/dm/jrt/proxy/JRoutineProxy.html
