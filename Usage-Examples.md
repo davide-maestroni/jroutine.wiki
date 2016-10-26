@@ -1,6 +1,6 @@
 ###Overview
  
-The module overview pages ([JRoutine][overview], [JRoutine-Proxy][overview proxy] and [JRoutine-Android][overview android]) already contain good examples on how to use the library classes in order to achieve asynchronous processing. 
+The module overview pages ([jroutine-lib][overview], [jroutine-retrofit][overview retrofit], [jroutine-android][overview android] and [jroutine-android-retrofit][overview android retrofit]) already contain good examples on how to use the library classes in order to achieve asynchronous processing. 
 
 Moreover, the project contains an additional [sample][sample] module showing how it is possible to build a file downloader by just implementing 3 classes.
 
@@ -405,9 +405,10 @@ Note how the builder already knows the proxy interface to generate. Note also th
 A good example on how the JRoutine library can be easily integrated with other libraries is the use of [Retrofit][retrofit] made asynchronous via routines. The specialized 'jroutine-retrofit' module provides dedicated classes to achieve that.
 
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
-[overview]:http://davide-maestroni.github.io/jroutine/javadoc/library/overview-summary.html#overview_description
-[overview proxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy/overview-summary.html#overview_description
-[overview android]:http://davide-maestroni.github.io/jroutine/javadoc/android/overview-summary.html#overview_description
+[overview]:http://davide-maestroni.github.io/jroutine/javadoc/6/lib/overview-summary.html#overview_description
+[overview retrofit]:http://davide-maestroni.github.io/jroutine/javadoc/6/retrofit/overview-summary.html#overview_description
+[overview android]:http://davide-maestroni.github.io/jroutine/javadoc/6/android/overview-summary.html#overview_description
+[overview android retrofit]:http://davide-maestroni.github.io/jroutine/javadoc/6/android-retrofit/overview-summary.html#overview_description
 [invocation package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/invocation/package-summary.html
 [builder package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/builder/package-summary.html
 [runner package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/runner/package-summary.html
