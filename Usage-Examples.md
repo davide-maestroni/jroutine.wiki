@@ -343,7 +343,7 @@ Please refer to the [annotation package][annotation package] for a list of avail
 
 The last way to create routine objects involves code generation through annotation pre-processing.
 
-It is sufficient to include the 'jroutine-proxy' artifact as a dependency to activate automatic code generation at compile time. The generated classes will allow the proxying of an existing object, as in the previous examples, but without the need to rely on reflection.
+It is sufficient to include the [jroutine-proxy][javadoc proxy] artifact as a dependency to activate automatic code generation at compile time. The generated classes will allow the proxying of an existing object, as in the previous examples, but without the need to rely on reflection.
 
 The above example can be rewritten as:
 
@@ -379,7 +379,7 @@ addString.add(toString.asyncToString())
          });
 ```
 
-Note the use of the [Proxy][javadoc proxy] annotation to indicate the target class. Note also how it is possible to generate code wrapping both classes and interfaces.
+Note the use of the [Proxy][javadoc proxy annotation] annotation to indicate the target class. Note also how it is possible to generate code wrapping both classes and interfaces.
 
 Still, in the example, the JRoutine proxy builder employs reflection to instantiate the generated class. It is actually possible to completely avoid reflection by directly referring to the generated class objects:
 
@@ -402,20 +402,22 @@ Note how the builder already knows the proxy interface to generate. Note also th
 
 ###JRoutine and Retrofit
 
-A good example on how the JRoutine library can be easily integrated with other libraries is the use of [Retrofit][retrofit] made asynchronous via routines. The specialized 'jroutine-retrofit' module provides dedicated classes to achieve that.
+A good example on how the JRoutine library can be easily integrated with other libraries is the use of [Retrofit][retrofit] made asynchronous via routines. The specialized [jroutine-retrofit][javadoc retrofit] module provides dedicated classes to achieve that.
 
 [sample]:https://github.com/davide-maestroni/jroutine/tree/master/sample
 [overview]:http://davide-maestroni.github.io/jroutine/javadoc/6/lib/overview-summary.html#overview_description
 [overview retrofit]:http://davide-maestroni.github.io/jroutine/javadoc/6/retrofit/overview-summary.html#overview_description
 [overview android]:http://davide-maestroni.github.io/jroutine/javadoc/6/android/overview-summary.html#overview_description
 [overview android retrofit]:http://davide-maestroni.github.io/jroutine/javadoc/6/android-retrofit/overview-summary.html#overview_description
-[invocation package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/invocation/package-summary.html
-[builder package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/builder/package-summary.html
-[runner package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/runner/package-summary.html
-[runner]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/runner/Runner.html
-[channels]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/core/Channels.html
-[byte channel]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/core/ByteChannel.html
-[annotation package]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/annotation/package-summary.html
-[javadoc classtoken]:http://davide-maestroni.github.io/jroutine/javadoc/library/com/github/dm/jrt/util/ClassToken.html
-[javadoc proxy]:http://davide-maestroni.github.io/jroutine/javadoc/proxy/com/github/dm/jrt/proxy/annotation/Proxy.html
+[invocation package]:http://davide-maestroni.github.io/jroutine/javadoc/6/core/com/github/dm/jrt/core/invocation/package-summary.html
+[builder package]:http://davide-maestroni.github.io/jroutine/javadoc/6/core/com/github/dm/jrt/core/builder/package-summary.html
+[runner package]:http://davide-maestroni.github.io/jroutine/javadoc/6/core/com/github/dm/jrt/core/runner/package-summary.html
+[runner]:http://davide-maestroni.github.io/jroutine/javadoc/6/core/com/github/dm/jrt/core/runner/Runner.html
+[channels]:http://davide-maestroni.github.io/jroutine/javadoc/6/channel/com/github/dm/jrt/channel/Channels.html
+[byte channel]:http://davide-maestroni.github.io/jroutine/javadoc/6/channel/com/github/dm/jrt/channel/ByteChannel.html
+[annotation package]:http://davide-maestroni.github.io/jroutine/javadoc/6/object/com/github/dm/jrt/object/annotation/package-summary.html
+[javadoc classtoken]:http://davide-maestroni.github.io/jroutine/javadoc/6/core/com/github/dm/jrt/core/util/ClassToken.html
+[javadoc proxy annotation]:http://davide-maestroni.github.io/jroutine/javadoc/6/proxy/com/github/dm/jrt/proxy/annotation/Proxy.html
 [retrofit]:https://github.com/square/retrofit
+[javadoc proxy]:http://davide-maestroni.github.io/jroutine/javadoc/6/proxy
+[javadoc retrofit]:http://davide-maestroni.github.io/jroutine/javadoc/6/retrofit
