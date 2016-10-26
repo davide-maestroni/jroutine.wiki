@@ -1,3 +1,12 @@
+##Overview
+
+The wiki pages available in this section are meant to provide a deeper understanding of the JRoutine library features and how the project has been structured.
+
+* [Build instructions][build instructions] are available to support cloning and forking of the project
+* [Change log][change log] page records all the modifications introduced in each release
+* [Usage examples][usage examples] give a quick overview on all the way in which a routine can be created and invoked
+* A [Proguard][proguard] dedicated page presents a few hints about the rules to be added to ensure a correct behaviour of the library code
+
 ###About immutability, weak references and synchronization
 
 The JRoutine library has been designed to let the user forget about threads, concurrency and synchronization, and focus instead on the implementation of the business logic.
@@ -16,3 +25,8 @@ Another topic needing particular attention is the leaking of memory. Instances p
 ####Synchronization
 
 The last topic to take into consideration is synchronization. Even though the library provides automatic synchronization mechanisms, it's easy to forget that the code inside registered objects, like invocations or output consumers, are likely to be executed in threads which are different from the calling one. When creating, for instance, an anonymous class, the user must keep in mind that the reference to the objects visible inside the scope of the instantiation are automatically accessible and retained by the instance. In such case, it is important for the user to avoid using the implicit references or to protect them with some kind of synchronization.
+
+[build instructions]:https://github.com/davide-maestroni/jroutine/wiki/Build-Instructions
+[change log]:https://github.com/davide-maestroni/jroutine/wiki/Change-Log
+[usage examples]:https://github.com/davide-maestroni/jroutine/wiki/Usage-Examples
+[proguard]:https://github.com/davide-maestroni/jroutine/wiki/Proguard
