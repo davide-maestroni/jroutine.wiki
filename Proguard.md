@@ -1,6 +1,6 @@
 The Proguard rules to be added to the project may vary depending on which artifact (or even feature) is included.
 
-In case reflection is used to instantiate invocation objects (typically through the use of a [Invocations.factoryOf()][javadoc invocations] method), a specific rule need to be added so to keep the class and its constructor:
+In case reflection is used to instantiate invocation objects (typically through the use of a [InvocationFactory.factoryOf()][javadoc invocations] method), a specific rule need to be added so to keep the class and its constructor:
 
 ```
 -keep class * extends com.github.dm.jrt.core.invocation.Invocation {
