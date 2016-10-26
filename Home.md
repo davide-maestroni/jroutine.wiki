@@ -7,6 +7,8 @@ The wiki pages available in this section are meant to provide a deeper understan
 * [Usage examples][usage examples] give a quick overview on all the way in which a routine can be created and invoked
 * A [Proguard][proguard] dedicated page presents a few hints about the rules to be added to ensure a correct behaviour of the library code
 
+##Notes
+
 ###About immutability, weak references and synchronization
 
 The JRoutine library has been designed to let the user forget about threads, concurrency and synchronization, and focus instead on the implementation of the business logic.
