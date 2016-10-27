@@ -1,4 +1,4 @@
-## Version 6
+## Version 6 and up
 
 Since version 6 the project structure has undergone a major re-factory so to have a finer granularity in the module subdivision.
 
