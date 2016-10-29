@@ -1,10 +1,18 @@
-## Version 6 and up
+##Version 6 and up
 
 Since version 6 the project structure has undergone a major re-factory so to have a finer granularity in the module subdivision.
 
-## Previous versions
+###JRoutine
 
-### JRoutine
+####6.0.0
+
+* Increased module granularity
+* Channel is now a unified interface used for both input and output
+* Improved overall perfomance
+
+##Previous versions
+
+###JRoutine
 
 ####5.9.0
 
