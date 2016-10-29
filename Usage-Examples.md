@@ -50,7 +50,7 @@ A template implementation is available in the library for most of the declared i
 Now we are ready to build and call a routine:
 
 ```java
-final Routine<Double, Double> routine = JRoutine.with(Invocations.factoryOf(Sqrt.class)).buildRoutine();
+final Routine<Double, Double> routine = JRoutine.with(InvocationFactory.factoryOf(Sqrt.class)).buildRoutine();
 routine.call(81d);
 ```
 
@@ -130,7 +130,7 @@ In such case the final result does not depend on the processing order, so we cre
 
 ```java
 final Routine<Double, Double> sqrt = JRoutine.with(new Sqrt()).buildRoutine();
-final Routine<Double, Double> sum = JRoutine.with(Invocations.factoryOf(Sum.class))
+final Routine<Double, Double> sum = JRoutine.with(InvocationFactory.factoryOf(Sum.class))
                                             .applyInvocationConfiguration()
                                             .withRunner(Runners.syncRunner())
                                             .configured()
@@ -142,7 +142,7 @@ Or, in an equivalent way:
 
 ```java
 final Routine<Double, Double> sqrt = JRoutine.with(new Sqrt()).buildRoutine();
-final Routine<Double, Double> sum = JRoutine.with(Invocations.factoryOf(Sum.class))
+final Routine<Double, Double> sum = JRoutine.with(InvocationFactory.factoryOf(Sum.class))
                                             .applyInvocationConfiguration()
                                             .withRunner(Runners.syncRunner())
                                             .configured()
@@ -162,7 +162,7 @@ For instance, we can print the result of the previous example like this:
 
 ```java
 final Routine<Double, Double> sqrt = JRoutine.with(new Sqrt()).buildRoutine();
-final Routine<Double, Double> sum = JRoutine.with(Invocations.factoryOf(Sum.class))
+final Routine<Double, Double> sum = JRoutine.with(InvocationFactory.factoryOf(Sum.class))
                                             .applyInvocationConfiguration()
                                             .withRunner(Runners.syncRunner())
                                             .configured()
@@ -175,7 +175,7 @@ Where the _after()_ method tells the channel to block for at maximum the specifi
 
 ```java
 final Routine<Double, Double> sqrt = JRoutine.with(new Sqrt()).buildRoutine();
-final Routine<Double, Double> sum = JRoutine.with(Invocations.factoryOf(Sum.class))
+final Routine<Double, Double> sum = JRoutine.with(InvocationFactory.factoryOf(Sum.class))
                                             .applyInvocationConfiguration()
                                             .withRunner(Runners.syncRunner())
                                             .configured()
@@ -200,7 +200,7 @@ For instance, if the inputs come from a different thread, the previous example w
 
 ```java
 final Routine<Double, Double> sqrt = JRoutine.with(new Sqrt()).buildRoutine();
-final Routine<Double, Double> sum = JRoutine.with(Invocations.factoryOf(Sum.class))
+final Routine<Double, Double> sum = JRoutine.with(InvocationFactory.factoryOf(Sum.class))
                                             .applyInvocationConfiguration()
                                             .withRunner(Runners.syncRunner())
                                             .configured()
@@ -246,7 +246,7 @@ final Routine<Double, Double> sqrt = JRoutine.with(new Sqrt())
                                              .withRunner(Runners.poolRunner(4))
                                              .configured()
                                              .buildRoutine();
-final Routine<Double, Double> sum = JRoutine.with(Invocations.factoryOf(Sum.class))
+final Routine<Double, Double> sum = JRoutine.with(InvocationFactory.factoryOf(Sum.class))
                                             .applyInvocationConfiguration()
                                             .withRunner(Runners.syncRunner())
                                             .configured()
@@ -366,9 +366,9 @@ public interface Add<E> {
 
 ```java
 final String s = "hello";
-final ToString toString = JRoutineProxy.with(instance(s)).buildProxy(ToString.class);
+final ToString toString = JRoutine.with(instance(s)).buildProxy(ToString.class);
 final ArrayList<String> l = new ArrayList<>();
-final Add<String> addString = JRoutineProxy.with(instance(l)).buildProxy(new ClassToken<Add<String>>() {});
+final Add<String> addString = JRoutine.with(instance(l)).buildProxy(new ClassToken<Add<String>>() {});
 addString.add(toString.asyncToString())
          .bind(new TemplateChannelConsumer<Boolean>() {
 
@@ -381,7 +381,7 @@ addString.add(toString.asyncToString())
 
 Note the use of the [Proxy][javadoc proxy annotation] annotation to indicate the target class. Note also how it is possible to generate code wrapping both classes and interfaces.
 
-Still, in the example, the JRoutine proxy builder employs reflection to instantiate the generated class. It is actually possible to completely avoid reflection by directly referring to the generated class objects:
+Still, in the example, the JRoutine builder employs reflection to instantiate the generated class. It is actually possible to completely avoid reflection by directly referring to the generated class objects:
 
 ```java
 final String s = "hello";
