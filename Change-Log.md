@@ -7,8 +7,14 @@ Since version 6 the project structure has undergone a major re-factory so to hav
 ####6.0.0
 
 * Increased module granularity
-* Channel is now a unified interface used for both input and output
-* Improved overall perfomance
+* Channel is now a unified interface used for both inputs and outputs
+* Routines only support asynchronous and parallel invocation modes
+* Implementation of stream-like routine builders
+* Added operator module providing numbers and collections processing
+* Added support for simple routines implementation as object methods
+* Retrofit integration
+* Improved overall perfomances
+* Bug fixes
 
 ##Previous versions
 
